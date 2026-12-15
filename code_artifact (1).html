@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вежливые мастера — Аккуратный мелкий и крупный ремонт в вашем ЖК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       1. ФИРМЕННАЯ ДИЗАЙН-СИСТЕМА («ВЕЖЛИВЫЕ МАСТЕРА»)
+       ===================================================================== */
+    :root {
+      --bg-page: #06221C;
+      --bg-deep: #0E0E0D;
+      --bg-card: rgba(14, 14, 13, 0.56);
+      --bg-card-solid: #0A1D18;
+      --bg-subtle: rgba(245, 238, 219, 0.05);
+
+      --gold-light: #E7C882;
+      --gold-dark: #B88B44;
+      --gold-grad: linear-gradient(135deg, #E7C882 0%, #B88B44 100%);
+      --gold-grad-hover: linear-gradient(135deg, #F0D699 0%, #C79A51 100%);
+
+      --border: rgba(231, 200, 130, 0.2);
+      --border-strong: rgba(231, 200, 130, 0.42);
+
+      --text-main: #F5EEDB;
+      --text-muted: rgba(245, 238, 219, 0.72);
+      --text-light: rgba(245, 238, 219, 0.46);
+      --text-on-gold: #0E0E0D;
+
+      --danger: #FCA5A5;
+      --danger-bg: rgba(185, 28, 28, 0.18);
+      --danger-border: rgba(252, 165, 165, 0.35);
+
+      --info: #7DD3FC;
+      --info-bg: rgba(3, 105, 161, 0.18);
+      --info-border: rgba(125, 211, 252, 0.35);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.48);
+      --transition: 0.22s ease;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(231, 200, 130, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 24%, rgba(184, 139, 68, 0.06), transparent 42%);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      letter-spacing: 0.01em;
+    }
+
+    button, input, textarea { font-family: var(--font-sans); }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+
+    /* =====================================================================
+       2. ВЕРХНЯЯ ДЕМО-ПАНЕЛЬ
+       ===================================================================== */
+    .demo-bar {
+      background: var(--bg-deep);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      font-size: 12px;
+    }
+    .demo-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+    }
+    .demo-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .demo-label {
+      color: var(--text-light);
+      font-weight: 500;
+      margin-right: 4px;
+      display: none;
+    }
+    @media (min-width: 768px) { .demo-label { display: inline; } }
+
+    .demo-btn {
+      appearance: none;
+      border: 1px solid rgba(231, 200, 130, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .demo-btn:hover { background: rgba(231, 200, 130, 0.12); color: var(--text-main); }
+    .demo-btn.active {
+      background: var(--gold-grad);
+      border-color: transparent;
+      color: var(--text-on-gold);
+      font-weight: 600;
+    }
+    .demo-btn-log {
+      background: rgba(231, 200, 130, 0.14);
+      border-color: var(--border-strong);
+      color: var(--gold-light);
+    }
+    .demo-btn-reset { background: transparent; color: var(--text-light); }
+
+    /* =====================================================================
+       3. ШАПКА (HEADER) С ВЕКТОРНЫМ ЛОГОТИПОМ
+       ===================================================================== */
+    .site-header {
+      background: rgba(6, 34, 28, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .header-nav a:hover { color: var(--gold-light); }
+    @media (min-width: 860px) { .header-nav { display: flex; } }
+
+    .btn-tg-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(231, 200, 130, 0.08);
+      color: var(--gold-light);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-tg-header:hover {
+      background: var(--gold-grad);
+      color: var(--text-on-gold);
+      border-color: transparent;
+    }
+
+    /* =====================================================================
+       4. ПЛАШКА ПОВТОРНОГО ВИЗИТА
+       ===================================================================== */
+    .repeat-banner-wrap { padding-top: 16px; }
+    .repeat-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--gold-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .repeat-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .repeat-text { font-size: 13.5px; color: var(--text-main); }
+    .repeat-text strong { color: var(--gold-light); font-weight: 600; }
+    .repeat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn-sm-primary {
+      background: var(--gold-grad);
+      color: var(--text-on-gold);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-sm-primary:hover { background: var(--gold-grad-hover); }
+
+    .btn-sm-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-sm-outline:hover { background: rgba(231, 200, 130, 0.12); color: var(--gold-light); }
+
+    .btn-link-muted {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .btn-link-muted:hover { color: var(--gold-light); }
+
+    /* =====================================================================
+       5. HERO И КАРТОЧКА ФОРМЫ
+       ===================================================================== */
+    .hero { padding: 32px 0 56px; }
+    @media (min-width: 960px) { .hero { padding: 54px 0 72px; } }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+    }
+
+    .hero-content { display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 960px) { .hero-content { padding-top: 8px; } }
+
+    .promo-badge, .chat-badge {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(231, 200, 130, 0.1);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      align-self: flex-start;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 52px; } }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    @media (min-width: 540px) { .hero-pillars { grid-template-columns: 1fr 1fr; } }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pillar-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(231, 200, 130, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pillar-title { font-size: 14px; font-weight: 600; color: var(--text-main); }
+    .pillar-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+
+    /* Карточка формы */
+    .form-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      box-shadow: var(--shadow-md);
+    }
+    @media (min-width: 640px) { .form-card { padding: 30px; } }
+
+    .form-title { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.15; }
+    .form-subtitle { margin: 6px 0 18px; font-size: 13px; color: var(--text-muted); }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .seg-btn.active {
+      background: var(--gold-grad);
+      color: var(--text-on-gold);
+    }
+
+    .mode-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .mode-hint.cold {
+      border-color: var(--border-strong);
+      color: var(--gold-light);
+    }
+
+    .field { margin-bottom: 14px; position: relative; }
+    .field-row { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 500px) { .field-row { grid-template-columns: 1fr 1fr; } }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .field-label { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+    .auto-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(231, 200, 130, 0.14);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(6, 34, 28, 0.72);
+      color: var(--text-main);
+      font-size: 13.5px;
+      transition: var(--transition);
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(231, 200, 130, 0.16);
+    }
+    .input.error { border-color: var(--danger); }
+    .input::placeholder { color: var(--text-light); }
+    .field-error { font-size: 11.5px; color: var(--danger); margin-top: 5px; }
+
+    /* Combobox ЖК */
+    .combobox-wrap { position: relative; }
+    .combobox-input { padding-right: 36px; }
+    .combobox-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-light);
+      pointer-events: none;
+      display: flex;
+    }
+    .combobox-list {
+      position: absolute;
+      left: 0; right: 0;
+      top: calc(100% + 4px);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 30;
+      padding: 4px;
+    }
+    .combobox-item {
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .combobox-item:hover { background: rgba(231, 200, 130, 0.12); }
+    .combobox-item.selected { background: rgba(231, 200, 130, 0.18); color: var(--gold-light); font-weight: 600; }
+    .combobox-item mark { background: rgba(231, 200, 130, 0.28); color: var(--gold-light); padding: 0 2px; border-radius: 3px; }
+    .combobox-custom { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 9px; color: var(--gold-light); }
+
+    /* Согласие 152-ФЗ */
+    .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 18px; cursor: pointer; }
+    .consent-row input[type="checkbox"] {
+      width: 17px; height: 17px; margin-top: 2px; accent-color: #D4AF6A; cursor: pointer; flex-shrink: 0;
+    }
+    .consent-text { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
+    .consent-link {
+      color: var(--gold-light); text-decoration: underline; background: none; border: none; padding: 0; font-size: inherit; cursor: pointer;
+    }
+
+    /* Кнопки */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold-grad);
+      color: var(--text-on-gold);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--gold-grad-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover { background: rgba(231, 200, 130, 0.1); border-color: var(--gold-light); color: var(--gold-light); }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(14, 14, 13, 0.3);
+      border-top-color: #0E0E0D;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =====================================================================
+       6. ШАГ 2 (ГОРЯЧИЙ / ХОЛОДНЫЙ + КУПОН)
+       ===================================================================== */
+    .success-box {
+      background: rgba(231, 200, 130, 0.1);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .success-icon {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--gold-grad); color: var(--text-on-gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .success-title { font-family: var(--font-serif); font-size: 22px; font-weight: 700; margin: 0; line-height: 1.15; }
+    .success-desc { font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0; }
+
+    .chips-label { font-size: 12.5px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .chip:hover { border-color: var(--gold-light); }
+    .chip.selected { background: var(--gold-grad); border-color: transparent; color: var(--text-on-gold); font-weight: 600; }
+
+    .coupon-stage {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+    .coupon-canvas { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .coupon-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 18px; }
+    @media (min-width: 480px) { .coupon-actions { grid-template-columns: 1fr 1fr; } }
+
+    .sub-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .sub-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .sub-card-title { font-size: 13.5px; font-weight: 600; }
+    .saved-pill {
+      font-size: 11px; font-weight: 600; color: var(--text-on-gold);
+      background: var(--gold-grad); padding: 3px 9px; border-radius: 999px;
+    }
+
+    .radio-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .radio-card { cursor: pointer; }
+    .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-card-box {
+      padding: 9px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(6, 34, 28, 0.6);
+      font-size: 12.5px; font-weight: 500; text-align: center; color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .radio-card input:checked + .radio-card-box {
+      border-color: var(--gold-light); background: rgba(231, 200, 130, 0.16); color: var(--gold-light); font-weight: 600;
+    }
+
+    .step2-footer {
+      border-top: 1px solid var(--border); padding-top: 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+
+    /* =====================================================================
+       7. СЕКЦИИ ЛЕНДИНГА
+       ===================================================================== */
+    .section { padding: 56px 0; }
+    .section-alt {
+      background: rgba(14, 14, 13, 0.36);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 30px; }
+    @media (min-width: 768px) {
+      .section-head.row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    }
+    .section-title { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--text-main); }
+    @media (min-width: 640px) { .section-title { font-size: 40px; } }
+    .section-desc { margin: 6px 0 0; font-size: 14.5px; color: var(--text-muted); max-width: 580px; }
+
+    .tabs-bar {
+      display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+      background: rgba(0, 0, 0, 0.32); border: 1px solid var(--border); border-radius: 999px; width: 100%;
+    }
+    @media (min-width: 768px) { .tabs-bar { width: auto; } }
+    .tab-btn {
+      appearance: none; border: none; background: transparent;
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      color: var(--text-muted); cursor: pointer; transition: var(--transition);
+    }
+    .tab-btn.active { background: var(--gold-grad); color: var(--text-on-gold); }
+
+    .cards-grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .cards-grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { .cards-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .cards-grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .cards-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .cards-grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+    @media (min-width: 640px) { .cards-grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { .cards-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: border-color var(--transition);
+    }
+    .info-card:hover { border-color: var(--border-strong); }
+    .info-card-title { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--gold-light); margin: 0 0 8px; line-height: 1.15; }
+    .info-card-text { font-size: 13.5px; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+    .standards-strip {
+      margin-top: 22px; padding: 18px 22px; border-radius: var(--radius-md);
+      background: rgba(231, 200, 130, 0.08); border: 1px solid var(--border-strong);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .standards-strip { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .standards-list { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13.5px; font-weight: 500; }
+    .standards-item { display: inline-flex; align-items: center; gap: 8px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); flex-shrink: 0; }
+
+    .step-num {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gold-light); margin-bottom: 6px;
+    }
+
+    /* =====================================================================
+       8. ГАЛЕРЕЯ «ДО И ПОСЛЕ» (6 РАБОТ, ОДНО ФОТО НА КЕЙС)
+       ===================================================================== */
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 640px) { .works-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { .works-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .work-card:hover { transform: translateY(-3px); border-color: var(--gold-light); }
+
+    .work-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #0A1B16;
+      overflow: hidden;
+    }
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .work-card:hover .work-media img { transform: scale(1.03); }
+
+    .work-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(6, 34, 28, 0.95), rgba(14, 14, 13, 0.95));
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .work-fallback code {
+      color: var(--gold-light);
+      background: rgba(231, 200, 130, 0.12);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+
+    .work-badge-ba {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(14, 14, 13, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .work-body { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .work-jk { font-size: 11px; color: var(--gold-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .work-title { font-size: 14.5px; font-weight: 600; color: var(--text-main); margin: 0; }
+
+    /* =====================================================================
+       9. ОТЗЫВЫ ИЗ ДОМОВЫХ TELEGRAM-ЧАТОВ
+       ===================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+
+    .tg-review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tg-review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tg-review-author { display: flex; align-items: center; gap: 11px; }
+    .tg-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(231, 200, 130, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-weight: 700; font-size: 13px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tg-author-name { font-size: 14px; font-weight: 600; color: var(--text-main); }
+    .tg-chat-tag { font-size: 11.5px; color: var(--gold-light); }
+    .tg-review-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; margin: 0; }
+    .tg-review-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--text-light);
+      padding-top: 10px; border-top: 1px solid rgba(231, 200, 130, 0.1);
+    }
+    .tg-reactions { display: flex; gap: 6px; }
+    .tg-react-pill {
+      background: rgba(231, 200, 130, 0.1);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    /* Лояльность */
+    .loyalty-pill {
+      display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      background: rgba(231, 200, 130, 0.12); border: 1px solid var(--border); color: var(--gold-light);
+    }
+    .loyalty-val { font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin: 0 0 8px; color: var(--text-main); }
+    .footnote { font-size: 12px; color: var(--text-light); margin-top: 16px; }
+
+    /* Telegram и ЖК */
+    .tg-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 900px) { .tg-grid { grid-template-columns: 1fr 1fr; } }
+
+    .tg-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .jk-chats-list { display: grid; grid-template-columns: 1fr; gap: 8px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
+    .jk-chat-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: var(--radius-sm);
+      background: rgba(6, 34, 28, 0.65); border: 1px solid var(--border);
+      font-size: 13.5px; transition: var(--transition);
+    }
+    .jk-chat-item:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .jk-chat-item.featured { border-color: var(--gold-light); background: rgba(231, 200, 130, 0.12); font-weight: 600; }
+    .jk-chat-badge {
+      font-size: 10.5px; font-weight: 600; color: var(--text-on-gold);
+      background: var(--gold-grad); padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+    }
+
+    /* Подвал */
+    .site-footer {
+      background: var(--bg-deep); border-top: 1px solid var(--border);
+      padding: 36px 0; font-size: 13px; color: var(--text-muted);
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* =====================================================================
+       10. МОДАЛЬНЫЕ ОКНА (ЛОГ, ПОЛИТИКА, КУПОН, ЛАЙТБОКС)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-dialog {
+      background: var(--bg-card-solid); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); width: 100%; max-width: 720px; max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    .modal-dialog.narrow { max-width: 540px; }
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-title { margin: 0; font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--gold-light); }
+    .modal-close {
+      appearance: none; border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { color: var(--gold-light); border-color: var(--gold-light); }
+    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .modal-foot {
+      padding: 14px 20px; border-top: 1px solid var(--border); background: rgba(0, 0, 0, 0.25);
+      display: flex; justify-content: flex-end; gap: 10px;
+    }
+
+    .log-entry { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .log-tg-preview { background: rgba(6, 34, 28, 0.9); padding: 16px; }
+    .log-tg-bubble {
+      background: var(--bg-deep); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; font-size: 13px; line-height: 1.55; max-width: 480px;
+    }
+    .log-badge { display: inline-block; padding: 4px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+    .log-badge.hot { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .log-badge.cold { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .log-json {
+      background: #090A0A; color: #D6D3C4; padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; overflow-x: auto; margin: 0;
+    }
+
+    .policy-text { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+    .policy-text h4 { color: var(--gold-light); margin: 14px 0 6px; font-size: 14px; }
+    .policy-text h4:first-child { margin-top: 0; }
+    .policy-text p { margin: 0 0 8px; }
+
+    .lightbox-img { width: 100%; max-height: 68vh; object-fit: contain; border-radius: var(--radius-sm); background: #000; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ДЕМО-ПАНЕЛЬ -->
+  <div class="demo-bar" id="demoBar">
+    <div class="container demo-bar-inner">
+      <div class="demo-group">
+        <span class="demo-label">Сценарий:</span>
+        <button type="button" class="demo-btn active" id="sc-3d_toy" onclick="applyDemoScenario('3d_toy')">QR с 3D-игрушки</button>
+        <button type="button" class="demo-btn" id="sc-tg_chat" onclick="applyDemoScenario('tg_chat')">Чат ЖК Савёловский Сити</button>
+        <button type="button" class="demo-btn" id="sc-direct" onclick="applyDemoScenario('direct')">Прямой заход</button>
+        <button type="button" class="demo-btn" id="sc-repeat" onclick="applyDemoScenario('repeat')">Повторный визит</button>
+      </div>
+      <div class="demo-group">
+        <button type="button" class="demo-btn demo-btn-reset" onclick="resetAllStorage()">Сбросить</button>
+        <button type="button" class="demo-btn demo-btn-log" onclick="openModal('managerLogModal')">
+          Лог менеджеру (<span id="logCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ШАПКА С ВЕКТОРНЫМ ЛОГОТИПОМ (ДВОЙНАЯ АРКА + «М») -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="vmGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E7C882"/>
+              <stop offset="100%" stop-color="#B88B44"/>
+            </linearGradient>
+          </defs>
+          <!-- Внешняя арка -->
+          <path d="M10 58V28C10 15.85 19.85 6 32 6C44.15 6 54 15.85 54 28V58" stroke="url(#vmGold)" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Внутренняя арка -->
+          <path d="M16 58V29C16 20.16 23.16 13 32 13C40.84 13 48 20.16 48 29V58" stroke="url(#vmGold)" stroke-width="1.3" stroke-opacity="0.85" stroke-linecap="round"/>
+          <!-- Основание -->
+          <line x1="8" y1="58" x2="56" y2="58" stroke="url(#vmGold)" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Монограмма М -->
+          <path d="M22 48V28L32 40L42 28V48" stroke="url(#vmGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">Вежливые мастера</div>
+          <div class="brand-sub">Ремонт в ЖК бизнес-класса Москвы</div>
+        </div>
+      </a>
+
+      <nav class="header-nav">
+        <a href="#services">Направления</a>
+        <a href="#works">До и После</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#loyalty">Лояльность</a>
+        <a href="#telegram">Чаты ЖК</a>
+      </nav>
+
+      <a id="headerTgBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-tg-header">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Telegram</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3. ПЛАШКА ПОВТОРНОГО ВИЗИТА -->
+  <div id="repeatBannerWrap" class="repeat-banner-wrap hidden">
+    <div class="container">
+      <div class="repeat-banner">
+        <div class="repeat-text" id="repeatBannerText"></div>
+        <div class="repeat-actions">
+          <button type="button" class="btn-sm-primary" onclick="useRepeatClientForHotLead()">Вызвать мастера</button>
+          <button type="button" class="btn-sm-outline" onclick="openSavedCouponModal()">Показать купон</button>
+          <button type="button" class="btn-link-muted" onclick="clearSavedClient()">Другой номер</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. HERO + ФОРМА -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div id="qrPromoBadge" class="promo-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>Подарок к вашей 3D-игрушке · Скидка 10% на первый заказ и 5% на следующие</span>
+          </div>
+
+          <div id="tgChatBadge" class="chat-badge hidden">
+            <span>Переход из домового чата — ваш ЖК определён автоматически</span>
+          </div>
+
+          <h1 class="hero-title">Аккуратный мелкий и&nbsp;крупный ремонт в&nbsp;вашем ЖК</h1>
+
+          <p class="hero-desc">
+            Решаем бытовые задачи за один визит и выполняем комплексный ремонт квартир под ключ. Приходим вовремя, работаем в бахилах, согласуем понятную смету до старта и убираем за собой.
+          </p>
+
+          <div class="hero-pillars">
+            <div class="pillar-card">
+              <div class="pillar-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="pillar-title">Мелкий бытовой ремонт</div>
+                <div class="pillar-sub">Электрика, сантехника, окна, мебель и навеска со своим инструментом</div>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="pillar-title">Крупный ремонт под ключ</div>
+                <div class="pillar-sub">По договору, с поэтапной оплатой и фотоотчётами в Telegram</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка формы -->
+        <div class="form-card" id="leadCard">
+          <!-- ШАГ 1 -->
+          <form id="step1Form" novalidate>
+            <h2 class="form-title">Закрепить скидку или вызвать мастера</h2>
+            <p class="form-subtitle">Выберите сценарий — мы уважаем ваше время и не навязываемся звонками.</p>
+
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn active" id="modeHotBtn" onclick="setLeadMode('hot')">Нужен ремонт</button>
+              <button type="button" class="seg-btn" id="modeColdBtn" onclick="setLeadMode('cold')">Сохранить скидку</button>
+            </div>
+
+            <div class="mode-hint" id="modeHintBox">
+              <span id="modeHintText">Горячая заявка — менеджер свяжется с вами в течение 15 минут, чтобы обсудить задачу.</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label class="field-label" for="jkInput">Ваш ЖК</label>
+                <span id="jkAutoTag" class="auto-tag hidden">Определён из чата</span>
+              </div>
+              <div class="combobox-wrap" id="jkCombobox">
+                <input type="text" id="jkInput" class="input combobox-input" placeholder="Начните вводить, например: Сав..." autocomplete="off">
+                <span class="combobox-chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+                <div id="jkDropdown" class="combobox-list hidden" role="listbox"></div>
+              </div>
+              <div id="jkError" class="field-error hidden">Укажите ваш жилой комплекс</div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <div class="field-label-row"><label class="field-label" for="nameInput">Ваше имя</label></div>
+                <input type="text" id="nameInput" class="input" placeholder="Алексей" autocomplete="given-name">
+                <div id="nameError" class="field-error hidden">Введите имя (от 2 символов)</div>
+              </div>
+              <div class="field">
+                <div class="field-label-row"><label class="field-label" for="phoneInput">Телефон</label></div>
+                <input type="tel" id="phoneInput" class="input" placeholder="+7 (999) 999-99-99" autocomplete="tel">
+                <div id="phoneError" class="field-error hidden">Введите корректный номер</div>
+              </div>
+            </div>
+
+            <input type="text" name="company_hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+            <label class="consent-row">
+              <input type="checkbox" id="consentCheck" checked>
+              <span class="consent-text">
+                Согласен на обработку персональных данных в соответствии с
+                <button type="button" class="consent-link" onclick="openModal('policyModal')">Политикой конфиденциальности</button> (152-ФЗ).
+              </span>
+            </label>
+            <div id="consentError" class="field-error hidden" style="margin-top:-10px;margin-bottom:12px;">Необходимо согласие на обработку данных</div>
+
+            <button type="submit" id="submitStep1Btn" class="btn-primary">
+              <span id="submitStep1Text">Вызвать мастера со скидкой 10%</span>
+              <span id="submitSpinner" class="spinner hidden"></span>
+            </button>
+
+            <a id="formTgBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span>Написать менеджеру в Telegram</span>
+            </a>
+          </form>
+
+          <!-- ШАГ 2А: ГОРЯЧАЯ ЗАЯВКА -->
+          <div id="step2Hot" class="hidden">
+            <div class="success-box">
+              <div class="success-icon">✓</div>
+              <div>
+                <h3 class="success-title">Заявка принята, скидка 10% закреплена</h3>
+                <p class="success-desc" id="step2HotDesc">Менеджер свяжется с вами в ближайшее время.</p>
+              </div>
+            </div>
+
+            <form id="step2HotForm">
+              <div class="chips-label">Что нужно сделать? (можно выбрать несколько)</div>
+              <div class="chips-wrap" id="taskChipsWrap">
+                <button type="button" class="chip" data-tag="Электрика">Электрика</button>
+                <button type="button" class="chip" data-tag="Сантехника">Сантехника</button>
+                <button type="button" class="chip" data-tag="Окна / двери">Окна / двери</button>
+                <button type="button" class="chip" data-tag="Мебель / навеска">Мебель / навеска</button>
+                <button type="button" class="chip" data-tag="Герметизация / мелочи">Герметизация / мелочи</button>
+                <button type="button" class="chip" data-tag="Осмотр под крупный ремонт">Осмотр под крупный ремонт</button>
+              </div>
+
+              <div class="sub-card">
+                <div class="sub-card-head">
+                  <span class="sub-card-title">Детали (необязательно)</span>
+                  <span id="hotSavedBadge" class="saved-pill hidden">Заявка дополнена</span>
+                </div>
+                <div class="field">
+                  <div class="field-label-row"><label class="field-label" for="hotComment">Краткий комментарий</label></div>
+                  <textarea id="hotComment" class="input" rows="2" placeholder="Например: подтекает смеситель на кухне, удобно завтра после 18:00" style="resize:none;"></textarea>
+                </div>
+                <div class="field" style="margin-bottom:14px;">
+                  <div class="field-label-row"><label class="field-label" for="hotBirthday">Дата рождения (для бонуса ко ДР)</label></div>
+                  <input type="date" id="hotBirthday" class="input">
+                </div>
+                <button type="submit" class="btn-primary">Дополнить заявку</button>
+              </div>
+            </form>
+
+            <div class="step2-footer">
+              <button type="button" class="btn-sm-outline" onclick="openModal('managerLogModal')">Лог менеджеру</button>
+              <button type="button" class="btn-link-muted" onclick="resetFormToStep1()">Заполнить заново</button>
+            </div>
+          </div>
+
+          <!-- ШАГ 2Б: ХОЛОДНОЕ СОХРАНЕНИЕ СКИДКИ -->
+          <div id="step2Cold" class="hidden">
+            <div class="success-box">
+              <div class="success-icon">✓</div>
+              <div>
+                <h3 class="success-title">Скидка 10% закреплена за вашим номером</h3>
+                <p class="success-desc">Звонить не будем — просто напишите, когда понадобится мастер.</p>
+              </div>
+            </div>
+
+            <div class="coupon-stage">
+              <canvas id="couponCanvas" class="coupon-canvas"></canvas>
+            </div>
+
+            <div class="coupon-actions">
+              <button type="button" class="btn-primary" onclick="downloadCouponPng('couponCanvas')">Сохранить в галерею</button>
+              <a id="shareCouponTgBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="margin-top:0;">Себе в Telegram</a>
+            </div>
+
+            <form id="step2ColdForm" class="sub-card">
+              <div class="sub-card-head">
+                <span class="sub-card-title">Подарок ко дню рождения</span>
+                <span id="coldSavedBadge" class="saved-pill hidden">Сохранено</span>
+              </div>
+              <div class="field">
+                <div class="field-label-row"><label class="field-label" for="coldBirthday">Дата рождения</label></div>
+                <input type="date" id="coldBirthday" class="input">
+              </div>
+              <div class="field-label" style="margin-bottom:6px;">Что может понадобиться в будущем?</div>
+              <div class="radio-pair">
+                <label class="radio-card">
+                  <input type="radio" name="futureNeed" value="Мелкий бытовой ремонт" checked>
+                  <div class="radio-card-box">Мелкий ремонт</div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="futureNeed" value="Крупный ремонт под ключ">
+                  <div class="radio-card-box">Крупный ремонт</div>
+                </label>
+              </div>
+              <button type="submit" class="btn-sm-primary" style="width:100%;padding:11px;">Сохранить бонус ко ДР</button>
+            </form>
+
+            <div class="step2-footer">
+              <button type="button" class="btn-sm-outline" onclick="openModal('managerLogModal')">Лог менеджеру</button>
+              <button type="button" class="btn-link-muted" onclick="resetFormToStep1()">Заполнить заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. НАПРАВЛЕНИЯ РАБОТЫ -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-head row">
+          <div>
+            <h2 class="section-title">Два направления работы</h2>
+            <p class="section-desc">Разделяем бытовые выезды и комплексный ремонт под ключ — на каждом направлении работают профильные мастера.</p>
+          </div>
+          <div class="tabs-bar" role="tablist">
+            <button type="button" class="tab-btn active" id="tabMinor" onclick="switchServiceTab('minor')">Мелкий ремонт</button>
+            <button type="button" class="tab-btn" id="tabMajor" onclick="switchServiceTab('major')">Крупный под ключ</button>
+          </div>
+        </div>
+
+        <div id="panelMinor">
+          <div class="cards-grid-3">
+            <div class="info-card">
+              <h3 class="info-card-title">Электрика</h3>
+              <p class="info-card-text">Замена розеток и выключателей, установка люстр, бра, светодиодной подсветки и подключение техники.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Сантехника</h3>
+              <p class="info-card-text">Замена смесителей, сифонов и гибкой подводки, устранение течей, подключение стиральных и посудомоечных машин.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Регулировка окон</h3>
+              <p class="info-card-text">Устранение продувания, регулировка створок, замена уплотнителя, ручек и оконной фурнитуры.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Сборка и ремонт мебели</h3>
+              <p class="info-card-text">Сборка шкафов, кроватей и столов, выравнивание фасадов, замена петель и направляющих ящиков.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Навеска ТВ и карнизов</h3>
+              <p class="info-card-text">Аккуратный монтаж кронштейнов, карнизов, зеркал, картин и полок с учётом скрытых коммуникаций.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Герметизация швов</h3>
+              <p class="info-card-text">Удаление старого герметика и аккуратное обновление стыков вокруг ванн, душевых кабин и столешниц.</p>
+            </div>
+          </div>
+
+          <div class="standards-strip">
+            <div class="standards-list">
+              <span class="standards-item"><span class="dot"></span>Сменная обувь и бахилы</span>
+              <span class="standards-item"><span class="dot"></span>Свой инструмент и расходники</span>
+              <span class="standards-item"><span class="dot"></span>Уборка за собой и гарантия</span>
+            </div>
+            <button type="button" class="btn-sm-primary" onclick="scrollToFormWithMode('hot')">Вызвать мастера</button>
+          </div>
+        </div>
+
+        <div id="panelMajor" class="hidden">
+          <div class="cards-grid-2">
+            <div class="info-card">
+              <h3 class="info-card-title">Косметический ремонт</h3>
+              <p class="info-card-text">Обновление отделки стен, потолков и полов, покраска, поклейка обоев, замена плинтусов и межкомнатных дверей.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Капитальный ремонт квартир</h3>
+              <p class="info-card-text">Полный цикл черновых и чистовых работ в новостройках и вторичном жилье по дизайн-проекту или ТЗ.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Санузлы под ключ</h3>
+              <p class="info-card-text">Инженерная разводка, гидроизоляция, укладка керамогранита и плитки, монтаж инсталляций и сантехники.</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">Инженерные работы</h3>
+              <p class="info-card-text">Электромонтаж и сборка щитов, коллекторная разводка водоснабжения, шумоизоляция и подготовка оснований.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid-4">
+            <div class="info-card">
+              <div class="step-num">Шаг 01</div>
+              <h4 class="info-card-title" style="font-size:20px;">Выезд на осмотр</h4>
+              <p class="info-card-text">Оцениваем объект, фиксируем задачи и технические нюансы квартиры.</p>
+            </div>
+            <div class="info-card">
+              <div class="step-num">Шаг 02</div>
+              <h4 class="info-card-title" style="font-size:20px;">Смета до старта</h4>
+              <p class="info-card-text">Согласуем подробную смету до начала работ без скрытых доплат.</p>
+            </div>
+            <div class="info-card">
+              <div class="step-num">Шаг 03</div>
+              <h4 class="info-card-title" style="font-size:20px;">Этапы и фотоотчёты</h4>
+              <p class="info-card-text">Поэтапная оплата и регулярные фотоотчёты о ходе работ в Telegram.</p>
+            </div>
+            <div class="info-card">
+              <div class="step-num">Шаг 04</div>
+              <h4 class="info-card-title" style="font-size:20px;">Сдача и гарантия</h4>
+              <p class="info-card-text">Приёмка готового результата и официальная гарантия по договору.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn-sm-primary" style="padding:12px 22px;" onclick="scrollToFormWithMode('hot')">Записаться на осмотр объекта</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ГАЛЕРЕЯ «ДО И ПОСЛЕ» (6 РАБОТ) -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Примеры работ: До и После</h2>
+            <p class="section-desc">Реальные выезды наших мастеров в московских ЖК. Нажмите на фото, чтобы рассмотреть детали.</p>
+          </div>
+        </div>
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. ОТЗЫВЫ ИЗ ДОМОВЫХ TELEGRAM-ЧАТОВ -->
+    <section id="reviews" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Отзывы из домовых чатов</h2>
+            <p class="section-desc">Большинство новых клиентов приходят к нам по рекомендациям соседей в Telegram.</p>
+          </div>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. СИСТЕМА ЛОЯЛЬНОСТИ -->
+    <section id="loyalty" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Система лояльности по номеру телефона</h2>
+            <p class="section-desc">Без пластиковых карт и личных кабинетов — скидка привязывается к вашему номеру автоматически.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="info-card">
+            <span class="loyalty-pill">Первый выезд</span>
+            <h3 class="loyalty-val">10% на первый заказ</h3>
+            <p class="info-card-text">Активируется при переходе по QR-коду. Можно закрепить сейчас и воспользоваться в любой момент, когда понадобится мастер.</p>
+          </div>
+          <div class="info-card">
+            <span class="loyalty-pill">Постоянно</span>
+            <h3 class="loyalty-val">5% на все следующие</h3>
+            <p class="info-card-text">Действует на каждое повторное обращение для всех клиентов, закреплённых в нашей базе.</p>
+          </div>
+          <div class="info-card">
+            <span class="loyalty-pill">Персонально</span>
+            <h3 class="loyalty-val">Бонус ко дню рождения</h3>
+            <p class="info-card-text">Если указать дату рождения после отправки формы, мы напомним о себе персональным предложением к празднику.</p>
+          </div>
+        </div>
+
+        <p class="footnote">* Условия применения персональной скидки на крупный ремонт под ключ уточняются при составлении сметы.</p>
+      </div>
+    </section>
+
+    <!-- 9. TELEGRAM И ДОМОВЫЕ ЧАТЫ -->
+    <section id="telegram" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Мы в Telegram и домовых чатах</h2>
+            <p class="section-desc">Работаем открыто в соседских сообществах — в чатах можно посмотреть отчёты и спросить отзывы у соседей.</p>
+          </div>
+        </div>
+
+        <div class="tg-grid">
+          <div class="tg-card">
+            <div>
+              <span class="loyalty-pill">Основной канал</span>
+              <h3 class="info-card-title" style="font-size:26px;">Telegram-канал «Вежливые мастера»</h3>
+              <p class="info-card-text" style="margin-top:8px;">
+                Показываем реальные выполненные работы в московских ЖК, делимся стандартами аккуратного ремонта и полезными советами по уходу за квартирой.
+              </p>
+            </div>
+            <div>
+              <a href="https://t.me/vezhlivye_mastera_channel" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:auto;padding:13px 24px;">
+                Перейти в Telegram-канал
+              </a>
+            </div>
+          </div>
+
+          <div class="tg-card">
+            <div>
+              <h3 class="info-card-title" style="font-size:24px;margin-bottom:4px;">Подключённые домовые чаты ЖК</h3>
+              <p class="info-card-text" style="font-size:13px;margin-bottom:14px;">Выбранный вами жилой комплекс автоматически поднимается наверх списка.</p>
+              <div id="jkChatsContainer" class="jk-chats-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. ПОДВАЛ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--gold-light);font-family:var(--font-serif);font-size:20px;letter-spacing:0.04em;">ВЕЖЛИВЫЕ МАСТЕРА</strong>
+        <div style="margin-top:4px;font-size:12px;">Ежедневно с 09:00 до 21:00 · Москва</div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+74950000000" style="font-weight:600;color:var(--text-main);">+7 (495) 000-00-00</a>
+        <a id="footerTgBtn" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);font-weight:500;">Telegram: @vezhlivye_manager</a>
+        <button type="button" class="btn-link-muted" onclick="openModal('policyModal')">Политика конфиденциальности</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛКА: ЛОГ МЕНЕДЖЕРУ -->
+  <div id="managerLogModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title">Лог передачи менеджеру (Telegram + GAS)</h3>
+        <button type="button" class="modal-close" onclick="closeModal('managerLogModal')">✕</button>
+      </div>
+      <div class="modal-body" id="managerLogBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-sm-primary" onclick="closeModal('managerLogModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: СОХРАНЁННЫЙ КУПОН -->
+  <div id="couponModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog narrow">
+      <div class="modal-head">
+        <h3 class="modal-title">Ваша персональная карта скидки</h3>
+        <button type="button" class="modal-close" onclick="closeModal('couponModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="coupon-stage" style="margin-bottom:0;">
+          <canvas id="modalCouponCanvas" class="coupon-canvas"></canvas>
+        </div>
+        <div class="coupon-actions" style="margin-bottom:0;">
+          <button type="button" class="btn-primary" onclick="downloadCouponPng('modalCouponCanvas')">Сохранить в галерею</button>
+          <a id="modalShareTgBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="margin-top:0;">Себе в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: ЛАЙТБОКС ФОТО РАБОТЫ -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div id="lightboxJk" style="font-size:11px;color:var(--gold-light);text-transform:uppercase;letter-spacing:0.06em;"></div>
+          <h3 class="modal-title" id="lightboxTitle" style="font-size:22px;"></h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('lightboxModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: ПОЛИТИКА 152-ФЗ -->
+  <div id="policyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog narrow">
+      <div class="modal-head">
+        <h3 class="modal-title">Политика обработки данных</h3>
+        <button type="button" class="modal-close" onclick="closeModal('policyModal')">✕</button>
+      </div>
+      <div class="modal-body policy-text">
+        <h4>1. Общие положения</h4>
+        <p>Настоящая Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и действует в отношении данных, передаваемых сервису «Вежливые мастера» (реквизиты оператора: [ИП / ООО «Название», ИНН 0000000000, г. Москва]).</p>
+        <h4>2. Состав обрабатываемых данных</h4>
+        <p>Имя, номер контактного телефона, название жилого комплекса (ЖК), а также — при добровольном заполнении — дата рождения, категории задач и комментарий.</p>
+        <h4>3. Цели обработки</h4>
+        <p>Закрепление персональной скидки (10% на первый заказ и 5% на последующие) за номером телефона, связь по заявке и направление бонуса ко дню рождения. При выборе «Сохранить скидку» оператор не совершает рекламных обзвонов.</p>
+        <h4>4. Отзыв согласия</h4>
+        <p>Пользователь может в любой момент отозвать согласие, написав в Telegram @vezhlivye_manager.</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-sm-primary" onclick="closeModal('policyModal')">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const JK_LIST = [
+      { slug: 'savelovskiy', name: 'Савёловский Сити', chatUrl: 'https://t.me/savelovskiy_city_chat' },
+      { slug: 'tsarskaya', name: 'Царская площадь', chatUrl: 'https://t.me/tsarskaya_ploshad_chat' },
+      { slug: 'pravda', name: 'Правда', chatUrl: 'https://t.me/jk_pravda_chat' },
+      { slug: 'serdtse', name: 'Сердце Столицы', chatUrl: 'https://t.me/serdtse_stolitsy_chat' },
+      { slug: 'lainer', name: 'Лайнер', chatUrl: 'https://t.me/jk_lainer_chat' },
+      { slug: 'zilart', name: 'Зиларт', chatUrl: 'https://t.me/jk_zilart_chat' },
+      { slug: 'simvol', name: 'Символ', chatUrl: 'https://t.me/jk_simvol_chat' },
+      { slug: 'dinastiya', name: 'Династия', chatUrl: 'https://t.me/jk_dinastiya_chat' },
+      { slug: 'presnya', name: 'Пресня Сити', chatUrl: 'https://t.me/presnya_city_chat' },
+      { slug: 'ostrov', name: 'Остров', chatUrl: 'https://t.me/jk_ostrov_chat' },
+      { slug: 'sobytie', name: 'Событие', chatUrl: 'https://t.me/jk_sobytie_chat' },
+      { slug: 'kompozitory', name: 'Резиденции композиторов', chatUrl: 'https://t.me/kompozitory_chat' }
+    ];
+
+    // 6 работ (До и После на одном JPG)
+    const WORKS_LIST = [
+      { img: 'img/work-1.jpg', jk: 'ЖК Савёловский Сити', title: 'Замена смесителя и аккуратная герметизация стыка' },
+      { img: 'img/work-2.jpg', jk: 'ЖК Сердце Столицы', title: 'Выравнивание подрозетников и замена блока розеток' },
+      { img: 'img/work-3.jpg', jk: 'ЖК Царская площадь', title: 'Регулировка балконной двери и замена уплотнителя' },
+      { img: 'img/work-4.jpg', jk: 'ЖК Пресня Сити', title: 'Выравнивание фасадов и замена петель на кухне' },
+      { img: 'img/work-5.jpg', jk: 'ЖК Зиларт', title: 'Скрытый монтаж ТВ-кронштейна и кабель-канала' },
+      { img: 'img/work-6.jpg', jk: 'ЖК Символ', title: 'Обновление силиконового шва в душевой кабине' }
+    ];
+
+    // 4 отзыва в стиле домовых Telegram-чатов
+    const REVIEWS_LIST = [
+      {
+        initials: 'ЕК',
+        author: 'Екатерина К.',
+        chat: 'Чат ЖК «Савёловский Сити»',
+        text: 'Соседи, хочу порекомендовать «Вежливых мастеров». Вызывала поменять смеситель на кухне и отрегулировать створку окна — дуло ужасно. Мастер пришёл точно ко времени, в бахилах, всё сделал за полтора часа и даже протёр столешницу за собой. По игрушке с QR реально сделали скидку 10%.',
+        time: '14:22',
+        reactions: ['👍 7', '🔥 2']
+      },
+      {
+        initials: 'АМ',
+        author: 'Алексей М.',
+        chat: 'Чат ЖК «Сердце Столицы»',
+        text: 'Наконец-то нормальный сервис, где не нужно бегать за мастером в Леруа за саморезами. Вешали тяжёлое зеркало в прихожей и телевизор на кронштейн — проверили стену детектором проводки, всё ровно по уровню, пыль сразу собирали пылесосом. Сохранил их контакт в избранное.',
+        time: '19:05',
+        reactions: ['👍 5']
+      },
+      {
+        initials: 'ОВ',
+        author: 'Ольга В.',
+        chat: 'Чат ЖК «Царская площадь»',
+        text: 'Обращалась уже второй раз — сначала чинили подсветку под кухонными шкафами, сегодня переделали герметик вокруг ванны. Сразу посчитали постоянную скидку 5% по номеру телефона. Очень спокойные, аккуратные ребята, без навязывания лишних допов.',
+        time: '11:48',
+        reactions: ['❤️ 4', '👍 6']
+      },
+      {
+        initials: 'ДС',
+        author: 'Дмитрий С.',
+        chat: 'Чат ЖК «Пресня Сити»',
+        text: 'Вызывали их на осмотр санузла под ремонт под ключ. Инженер приехал на следующий день, спокойно всё замерил, вечером прислал понятную смету по этапам без «от и до». Понравился подход — видно, что работают по стандартам, а не на словах.',
+        time: '16:40',
+        reactions: ['👍 8']
+      }
+    ];
+
+    const MANAGER_TG = 'vezhlivye_manager';
+    const LS_TRAFFIC_KEY = 'vm_traffic_meta_v1';
+    const LS_CLIENT_KEY = 'vm_saved_client_v1';
+
+    const state = {
+      source: '3d_toy',
+      promo: 'TOY10',
+      leadMode: 'hot',
+      selectedJk: '',
+      jkFromChat: false,
+      currentLeadId: null,
+      selectedTags: new Set(),
+      leadsLog: []
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTrafficFromUrlOrStorage();
+      initPhoneMask();
+      initJkCombobox();
+      initTaskChips();
+      renderWorksGallery();
+      renderReviews();
+      checkSavedClientBanner();
+      updateScenarioUI();
+      updateAllTelegramLinks();
+      renderJkChats();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['managerLogModal', 'couponModal', 'policyModal', 'lightboxModal'].forEach(closeModal);
+      }
+    });
+
+    ['managerLogModal', 'couponModal', 'policyModal', 'lightboxModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // =====================================================================
+    // ГАЛЕРЕЯ «ДО И ПОСЛЕ» И ОТЗЫВЫ
+    // =====================================================================
+    function renderWorksGallery() {
+      const grid = document.getElementById('worksGrid');
+      grid.innerHTML = WORKS_LIST.map((w, idx) => `
+        <article class="work-card" onclick="openLightbox(${idx})">
+          <div class="work-media">
+            <img src="${w.img}" alt="${escapeHtml(w.title)}" loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="work-fallback hidden">
+              <span>Фото «До и После»</span>
+              <code>${w.img}</code>
+            </div>
+            <span class="work-badge-ba">До / После</span>
+          </div>
+          <div class="work-body">
+            <div class="work-jk">${escapeHtml(w.jk)}</div>
+            <h3 class="work-title">${escapeHtml(w.title)}</h3>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLightbox(idx) {
+      const w = WORKS_LIST[idx];
+      if (!w) return;
+      document.getElementById('lightboxJk').textContent = w.jk;
+      document.getElementById('lightboxTitle').textContent = w.title;
+      document.getElementById('lightboxImg').src = w.img;
+      document.getElementById('lightboxImg').alt = w.title;
+      openModal('lightboxModal');
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      grid.innerHTML = REVIEWS_LIST.map((r) => `
+        <article class="tg-review-card">
+          <div>
+            <div class="tg-review-head">
+              <div class="tg-review-author">
+                <div class="tg-avatar">${escapeHtml(r.initials)}</div>
+                <div>
+                  <div class="tg-author-name">${escapeHtml(r.author)}</div>
+                  <div class="tg-chat-tag">${escapeHtml(r.chat)}</div>
+                </div>
+              </div>
+            </div>
+            <p class="tg-review-text" style="margin-top:12px;">${escapeHtml(r.text)}</p>
+          </div>
+          <div class="tg-review-foot">
+            <div class="tg-reactions">
+              ${r.reactions.map(rx => `<span class="tg-react-pill">${rx}</span>`).join('')}
+            </div>
+            <span>${r.time}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =====================================================================
+    // ТРЕКИНГ И ДЕМО-СЦЕНАРИИ
+    // =====================================================================
+    function initTrafficFromUrlOrStorage() {
+      const params = new URLSearchParams(window.location.search);
+      const urlSrc = params.get('src');
+      const urlPromo = params.get('promo');
+      const urlJk = params.get('jk');
+
+      if (urlSrc) {
+        state.source = urlSrc;
+        state.promo = urlPromo || (urlSrc === '3d_toy' ? 'TOY10' : '');
+        saveTrafficToStorage();
+      } else {
+        const saved = safeJsonParse(localStorage.getItem(LS_TRAFFIC_KEY));
+        if (saved && saved.source) {
+          state.source = saved.source;
+          state.promo = saved.promo || '';
+        } else {
+          state.source = '3d_toy';
+          state.promo = 'TOY10';
+          saveTrafficToStorage();
+        }
+      }
+
+      if (urlJk) {
+        const match = JK_LIST.find(item => item.slug === urlJk);
+        if (match) setSelectedJk(match.name, true);
+      }
+    }
+
+    function saveTrafficToStorage() {
+      try {
+        localStorage.setItem(LS_TRAFFIC_KEY, JSON.stringify({
+          source: state.source, promo: state.promo, savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function applyDemoScenario(scenario) {
+      document.querySelectorAll('.demo-bar .demo-btn[id^="sc-"]').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`sc-${scenario}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (scenario === '3d_toy') {
+        state.source = '3d_toy'; state.promo = 'TOY10'; state.jkFromChat = false;
+        saveTrafficToStorage();
+        document.getElementById('jkAutoTag').classList.add('hidden');
+      } else if (scenario === 'tg_chat') {
+        state.source = 'tg_chat'; state.promo = '';
+        saveTrafficToStorage();
+        setSelectedJk('Савёловский Сити', true);
+      } else if (scenario === 'direct') {
+        state.source = 'direct'; state.promo = ''; state.jkFromChat = false;
+        saveTrafficToStorage();
+        document.getElementById('jkAutoTag').classList.add('hidden');
+      } else if (scenario === 'repeat') {
+        const mockClient = {
+          name: 'Дмитрий', phone: '+7 (916) 482-19-30', phoneNormalized: '79164821930',
+          jk: 'Савёловский Сити', discount: '10%', source: '3d_toy', promo: 'TOY10', couponId: 'VM-48219'
+        };
+        try { localStorage.setItem(LS_CLIENT_KEY, JSON.stringify(mockClient)); } catch (e) {}
+        state.source = '3d_toy'; state.promo = 'TOY10';
+        checkSavedClientBanner();
+      }
+      updateScenarioUI();
+      updateAllTelegramLinks();
+      renderJkChats();
+    }
+
+    function resetAllStorage() {
+      try {
+        localStorage.removeItem(LS_TRAFFIC_KEY);
+        localStorage.removeItem(LS_CLIENT_KEY);
+      } catch (e) {}
+      state.leadsLog = []; state.currentLeadId = null; state.selectedTags.clear();
+      document.getElementById('logCount').textContent = '0';
+      document.getElementById('jkInput').value = '';
+      state.selectedJk = ''; state.jkFromChat = false;
+      document.getElementById('jkAutoTag').classList.add('hidden');
+      document.getElementById('nameInput').value = '';
+      document.getElementById('phoneInput').value = '';
+      resetFormToStep1();
+      checkSavedClientBanner();
+      applyDemoScenario('3d_toy');
+    }
+
+    function updateScenarioUI() {
+      document.getElementById('qrPromoBadge').classList.toggle('hidden', state.source !== '3d_toy');
+      document.getElementById('tgChatBadge').classList.toggle('hidden', state.source !== 'tg_chat');
+      updateSubmitButtonLabel();
+    }
+
+    // =====================================================================
+    // ПОВТОРНЫЙ ВИЗИТ
+    // =====================================================================
+    function checkSavedClientBanner() {
+      const wrap = document.getElementById('repeatBannerWrap');
+      const saved = safeJsonParse(localStorage.getItem(LS_CLIENT_KEY));
+      if (!saved || !saved.phone) { wrap.classList.add('hidden'); return; }
+      document.getElementById('repeatBannerText').innerHTML =
+        `Ваша скидка <strong>${saved.discount || '10%'}</strong> уже закреплена за номером <strong>${saved.phone}</strong> (ЖК «${saved.jk}») — вызвать мастера?`;
+      wrap.classList.remove('hidden');
+    }
+
+    function useRepeatClientForHotLead() {
+      const saved = safeJsonParse(localStorage.getItem(LS_CLIENT_KEY));
+      if (!saved) return;
+      resetFormToStep1();
+      setLeadMode('hot');
+      setSelectedJk(saved.jk, false);
+      document.getElementById('nameInput').value = saved.name || '';
+      document.getElementById('phoneInput').value = saved.phone || '';
+      document.getElementById('leadCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function openSavedCouponModal() {
+      const saved = safeJsonParse(localStorage.getItem(LS_CLIENT_KEY));
+      if (!saved) return;
+      drawCouponCanvas('modalCouponCanvas', saved);
+      document.getElementById('modalShareTgBtn').href = buildShareCouponUrl(saved);
+      openModal('couponModal');
+    }
+
+    function clearSavedClient() {
+      try { localStorage.removeItem(LS_CLIENT_KEY); } catch (e) {}
+      checkSavedClientBanner();
+      document.getElementById('nameInput').value = '';
+      document.getElementById('phoneInput').value = '';
+    }
+
+    // =====================================================================
+    // COMBOBOX ЖК
+    // =====================================================================
+    function initJkCombobox() {
+      const input = document.getElementById('jkInput');
+      const dropdown = document.getElementById('jkDropdown');
+      const wrap = document.getElementById('jkCombobox');
+
+      input.addEventListener('focus', () => {
+        renderJkDropdown(input.value);
+        dropdown.classList.remove('hidden');
+      });
+
+      input.addEventListener('input', () => {
+        state.selectedJk = input.value.trim();
+        state.jkFromChat = false;
+        document.getElementById('jkAutoTag').classList.add('hidden');
+        document.getElementById('jkError').classList.add('hidden');
+        input.classList.remove('error');
+        renderJkDropdown(input.value);
+        dropdown.classList.remove('hidden');
+        updateAllTelegramLinks();
+        renderJkChats();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) dropdown.classList.add('hidden');
+      });
+    }
+
+    function renderJkDropdown(query) {
+      const dropdown = document.getElementById('jkDropdown');
+      const q = (query || '').trim().toLowerCase();
+      const filtered = q ? JK_LIST.filter(i => i.name.toLowerCase().includes(q)) : JK_LIST;
+
+      let html = filtered.map((item) => {
+        const isSelected = state.selectedJk.toLowerCase() === item.name.toLowerCase();
+        return `
+          <div class="combobox-item ${isSelected ? 'selected' : ''}" onclick="selectJkFromList('${escapeHtml(item.name)}')">
+            <span>ЖК «${highlightMatch(item.name, q)}»</span>
+            ${isSelected ? '<span>✓</span>' : ''}
+          </div>
+        `;
+      }).join('');
+
+      const customLabel = q && !filtered.some(i => i.name.toLowerCase() === q)
+        ? `Использовать свой вариант: «${escapeHtml(query.trim())}»`
+        : 'Другой ЖК / ввести вручную';
+
+      html += `<div class="combobox-item combobox-custom" onclick="selectCustomJk()"><span>+ ${customLabel}</span></div>`;
+      dropdown.innerHTML = html;
+    }
+
+    function selectJkFromList(name) {
+      setSelectedJk(name, false);
+      document.getElementById('jkDropdown').classList.add('hidden');
+    }
+
+    function selectCustomJk() {
+      const input = document.getElementById('jkInput');
+      document.getElementById('jkDropdown').classList.add('hidden');
+      input.focus();
+    }
+
+    function setSelectedJk(name, fromChat) {
+      state.selectedJk = name;
+      state.jkFromChat = !!fromChat;
+      const input = document.getElementById('jkInput');
+      input.value = name;
+      input.classList.remove('error');
+      document.getElementById('jkError').classList.add('hidden');
+      document.getElementById('jkAutoTag').classList.toggle('hidden', !fromChat);
+      updateAllTelegramLinks();
+      renderJkChats();
+    }
+
+    function highlightMatch(text, query) {
+      if (!query) return escapeHtml(text);
+      const idx = text.toLowerCase().indexOf(query);
+      if (idx === -1) return escapeHtml(text);
+      return `${escapeHtml(text.slice(0, idx))}<mark>${escapeHtml(text.slice(idx, idx + query.length))}</mark>${escapeHtml(text.slice(idx + query.length))}`;
+    }
+
+    // =====================================================================
+    // РЕЖИМ И МАСКА ТЕЛЕФОНА
+    // =====================================================================
+    function setLeadMode(mode) {
+      state.leadMode = mode;
+      document.getElementById('modeHotBtn').classList.toggle('active', mode === 'hot');
+      document.getElementById('modeColdBtn').classList.toggle('active', mode === 'cold');
+      const hintBox = document.getElementById('modeHintBox');
+      const hintText = document.getElementById('modeHintText');
+      if (mode === 'hot') {
+        hintBox.classList.remove('cold');
+        hintText.textContent = 'Горячая заявка — менеджер свяжется с вами в течение 15 минут, чтобы обсудить задачу.';
+      } else {
+        hintBox.classList.add('cold');
+        hintText.textContent = 'Без звонков и навязывания — просто закрепим скидку 10% за вашим номером и выдадим купон.';
+      }
+      updateSubmitButtonLabel();
+    }
+
+    function updateSubmitButtonLabel() {
+      const btnText = document.getElementById('submitStep1Text');
+      if (state.leadMode === 'hot') {
+        btnText.textContent = state.source === '3d_toy' ? 'Вызвать мастера со скидкой 10%' : 'Вызвать мастера';
+      } else {
+        btnText.textContent = 'Закрепить скидку 10% за номером';
+      }
+    }
+
+    function initPhoneMask() {
+      const input = document.getElementById('phoneInput');
+      input.addEventListener('input', (e) => {
+        let d = e.target.value.replace(/\D/g, '');
+        if (!d) { e.target.value = ''; return; }
+        d = (d[0] === '8' || d[0] === '7') ? '7' + d.slice(1) : '7' + d;
+        d = d.slice(0, 11);
+        let res = '+7';
+        if (d.length > 1) res += ' (' + d.slice(1, 4);
+        if (d.length >= 4) res += ') ' + d.slice(4, 7);
+        if (d.length >= 7) res += '-' + d.slice(7, 9);
+        if (d.length >= 9) res += '-' + d.slice(9, 11);
+        e.target.value = res;
+        input.classList.remove('error');
+        document.getElementById('phoneError').classList.add('hidden');
+      });
+    }
+
+    // =====================================================================
+    // ОТПРАВКА ФОРМ (ШАГ 1 И ШАГ 2)
+    // =====================================================================
+    document.getElementById('step1Form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      const jkVal = document.getElementById('jkInput').value.trim();
+      const nameVal = document.getElementById('nameInput').value.trim();
+      const phoneVal = document.getElementById('phoneInput').value.trim();
+      const phoneDigits = phoneVal.replace(/\D/g, '');
+      const consent = document.getElementById('consentCheck').checked;
+
+      if (jkVal.length < 2) { document.getElementById('jkInput').classList.add('error'); document.getElementById('jkError').classList.remove('hidden'); valid = false; }
+      if (nameVal.length < 2) { document.getElementById('nameInput').classList.add('error'); document.getElementById('nameError').classList.remove('hidden'); valid = false; }
+      else { document.getElementById('nameInput').classList.remove('error'); document.getElementById('nameError').classList.add('hidden'); }
+      if (phoneDigits.length !== 11) { document.getElementById('phoneInput').classList.add('error'); document.getElementById('phoneError').classList.remove('hidden'); valid = false; }
+      if (!consent) { document.getElementById('consentError').classList.remove('hidden'); valid = false; }
+      else { document.getElementById('consentError').classList.add('hidden'); }
+      if (!valid) return;
+
+      const btn = document.getElementById('submitStep1Btn');
+      const spinner = document.getElementById('submitSpinner');
+      btn.disabled = true; spinner.classList.remove('hidden');
+
+      setTimeout(() => {
+        const now = new Date();
+        const leadId = 'L-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + String(state.leadsLog.length + 1).padStart(3, '0');
+        const couponId = 'VM-' + phoneDigits.slice(-5);
+        const discount = (state.source === '3d_toy' || state.leadMode === 'cold') ? '10%' : 'Стандарт';
+
+        const leadRecord = {
+          action: 'create_lead', lead_id: leadId,
+          created_at: now.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          lead_type: state.leadMode, name: nameVal, phone: phoneVal, phone_normalized: phoneDigits,
+          jk: jkVal, source: state.source, promo_code: state.source === '3d_toy' ? (state.promo || 'TOY10') : '',
+          applied_discount: discount, coupon_id: couponId, tasks: [], future_need: '', birthday: '', comment: ''
+        };
+
+        state.currentLeadId = leadId;
+        state.selectedTags.clear();
+        state.leadsLog.unshift(leadRecord);
+        document.getElementById('logCount').textContent = state.leadsLog.length;
+
+        const clientCache = {
+          name: nameVal, phone: phoneVal, phoneNormalized: phoneDigits, jk: jkVal,
+          discount: '10%', source: state.source, promo: state.source === '3d_toy' ? (state.promo || 'TOY10') : '', couponId
+        };
+        try { localStorage.setItem(LS_CLIENT_KEY, JSON.stringify(clientCache)); } catch (e) {}
+        checkSavedClientBanner();
+
+        btn.disabled = false; spinner.classList.add('hidden');
+        document.getElementById('step1Form').classList.add('hidden');
+
+        if (state.leadMode === 'hot') showStep2Hot(leadRecord);
+        else showStep2Cold(clientCache);
+      }, 900);
+    });
+
+    function showStep2Hot(lead) {
+      document.getElementById('step2Hot').classList.remove('hidden');
+      document.getElementById('step2Cold').classList.add('hidden');
+      document.getElementById('hotSavedBadge').classList.add('hidden');
+      document.getElementById('hotComment').value = '';
+      document.getElementById('hotBirthday').value = '';
+      document.querySelectorAll('#taskChipsWrap .chip').forEach(c => c.classList.remove('selected'));
+      document.getElementById('step2HotDesc').textContent = `Номер ${lead.phone} (ЖК «${lead.jk}») передан менеджеру — свяжемся в течение 15 минут.`;
+    }
+
+    function initTaskChips() {
+      document.querySelectorAll('#taskChipsWrap .chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const tag = chip.getAttribute('data-tag');
+          if (state.selectedTags.has(tag)) { state.selectedTags.delete(tag); chip.classList.remove('selected'); }
+          else { state.selectedTags.add(tag); chip.classList.add('selected'); }
+        });
+      });
+    }
+
+    document.getElementById('step2HotForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const lead = state.leadsLog.find(l => l.lead_id === state.currentLeadId);
+      if (!lead) return;
+      lead.action = 'update_lead';
+      lead.tasks = Array.from(state.selectedTags);
+      lead.comment = document.getElementById('hotComment').value.trim();
+      const bday = document.getElementById('hotBirthday').value;
+      if (bday) { const [y, m, d] = bday.split('-'); lead.birthday = `${d}.${m}.${y}`; }
+      document.getElementById('hotSavedBadge').classList.remove('hidden');
+    });
+
+    function showStep2Cold(clientData) {
+      document.getElementById('step2Cold').classList.remove('hidden');
+      document.getElementById('step2Hot').classList.add('hidden');
+      document.getElementById('coldSavedBadge').classList.add('hidden');
+      document.getElementById('coldBirthday').value = '';
+      drawCouponCanvas('couponCanvas', clientData);
+      document.getElementById('shareCouponTgBtn').href = buildShareCouponUrl(clientData);
+    }
+
+    document.getElementById('step2ColdForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const lead = state.leadsLog.find(l => l.lead_id === state.currentLeadId);
+      if (!lead) return;
+      lead.action = 'update_lead';
+      const bday = document.getElementById('coldBirthday').value;
+      if (bday) { const [y, m, d] = bday.split('-'); lead.birthday = `${d}.${m}.${y}`; }
+      const future = document.querySelector('input[name="futureNeed"]:checked');
+      if (future) lead.future_need = future.value;
+      document.getElementById('coldSavedBadge').classList.remove('hidden');
+    });
+
+    function resetFormToStep1() {
+      document.getElementById('step2Hot').classList.add('hidden');
+      document.getElementById('step2Cold').classList.add('hidden');
+      document.getElementById('step1Form').classList.remove('hidden');
+    }
+
+    // =====================================================================
+    // CANVAS-КУПОН В ФИРМЕННОМ СТИЛЕ (ИЗУМРУД + ЗОЛОТО)
+    // =====================================================================
+    function drawCouponCanvas(canvasId, data) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 720, H = 420;
+      const dpr = Math.max(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#06221C');
+      bgGrad.addColorStop(1, '#0E0E0D');
+      roundRect(ctx, 0, 0, W, H, 24);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+
+      const goldGrad = ctx.createLinearGradient(0, 0, W, H);
+      goldGrad.addColorStop(0, '#E7C882');
+      goldGrad.addColorStop(1, '#B88B44');
+
+      ctx.strokeStyle = 'rgba(231, 200, 130, 0.42)';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, 18, 18, W - 36, H - 36, 16);
+      ctx.stroke();
+
+      ctx.fillStyle = goldGrad;
+      ctx.font = '700 24px Georgia, serif';
+      ctx.fillText('ВЕЖЛИВЫЕ МАСТЕРА', 42, 64);
+
+      ctx.fillStyle = 'rgba(245, 238, 219, 0.62)';
+      ctx.font = '500 12px Montserrat, sans-serif';
+      ctx.fillText('ПЕРСОНАЛЬНАЯ КАРТА ЛОЯЛЬНОСТИ', 42, 86);
+
+      if (data.source === '3d_toy') {
+        const badgeText = `3D-игрушка · ${data.promo || 'TOY10'}`;
+        ctx.font = '600 12.5px Montserrat, sans-serif';
+        const bw = ctx.measureText(badgeText).width + 28;
+        roundRect(ctx, W - 42 - bw, 40, bw, 32, 16);
+        ctx.fillStyle = 'rgba(231, 200, 130, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(231, 200, 130, 0.5)';
+        ctx.stroke();
+        ctx.fillStyle = '#E7C882';
+        ctx.fillText(badgeText, W - 42 - bw + 14, 60);
+      }
+
+      ctx.fillStyle = '#F5EEDB';
+      ctx.font = '700 46px Georgia, serif';
+      ctx.fillText('10% на первый заказ', 42, 166);
+
+      ctx.fillStyle = '#E7C882';
+      ctx.font = '600 18px Montserrat, sans-serif';
+      ctx.fillText('и 5% на все последующие обращения', 42, 198);
+
+      ctx.strokeStyle = 'rgba(231, 200, 130, 0.24)';
+      ctx.beginPath(); ctx.moveTo(42, 232); ctx.lineTo(W - 42, 232); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(245, 238, 219, 0.55)';
+      ctx.font = '500 11px Montserrat, sans-serif';
+      ctx.fillText('ВЛАДЕЛЕЦ', 42, 264);
+      ctx.fillText('ЖИЛОЙ КОМПЛЕКС', 310, 264);
+      ctx.fillText('КОД КАРТЫ', 550, 264);
+
+      ctx.fillStyle = '#F5EEDB';
+      ctx.font = '600 16px Montserrat, sans-serif';
+      ctx.fillText(data.name || 'Клиент', 42, 290);
+      ctx.font = '500 14px Montserrat, sans-serif';
+      ctx.fillStyle = 'rgba(245, 238, 219, 0.84)';
+      ctx.fillText(data.phone || '', 42, 314);
+
+      ctx.fillStyle = '#F5EEDB';
+      ctx.font = '600 15px Montserrat, sans-serif';
+      const jkShort = (data.jk || 'Москва').length > 22 ? data.jk.slice(0, 21) + '…' : (data.jk || 'Москва');
+      ctx.fillText(`ЖК «${jkShort}»`, 310, 290);
+
+      ctx.fillStyle = '#E7C882';
+      ctx.font = '700 16px monospace';
+      ctx.fillText(data.couponId || 'VM-10000', 550, 290);
+
+      ctx.fillStyle = 'rgba(245, 238, 219, 0.52)';
+      ctx.font = '500 12px Montserrat, sans-serif';
+      ctx.fillText('Telegram: @vezhlivye_manager   ·   +7 (495) 000-00-00   ·   Ежедневно 09:00–21:00', 42, 376);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+
+    function downloadCouponPng(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'vezhlivye-mastera-skidka-10.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function buildShareCouponUrl(data) {
+      const text = [
+        `Моя скидка в «Вежливых мастерах»: 10% на первый заказ и 5% на следующие.`,
+        `Номер: ${data.phone} | ЖК «${data.jk}» | Код: ${data.couponId}`,
+        `Написать мастеру: https://t.me/${MANAGER_TG}`
+      ].join('\n');
+      return `https://t.me/share/url?url=${encodeURIComponent('https://t.me/' + MANAGER_TG)}&text=${encodeURIComponent(text)}`;
+    }
+
+    // =====================================================================
+    // TELEGRAM, ЧАТЫ, ВКЛАДКИ И МОДАЛКИ
+    // =====================================================================
+    function updateAllTelegramLinks() {
+      const parts = ['Здравствуйте!'];
+      if (state.source === '3d_toy') parts.push('Пишу по QR-коду с 3D-игрушки (скидка 10% на первый заказ).');
+      else if (state.source === 'tg_chat') parts.push('Пишу из домового Telegram-чата.');
+      else parts.push('Пишу с сайта «Вежливые мастера».');
+      if (state.selectedJk) parts.push(`Мой ЖК: ${state.selectedJk}.`);
+      const url = `https://t.me/${MANAGER_TG}?text=${encodeURIComponent(parts.join(' '))}`;
+      ['headerTgBtn', 'formTgBtn', 'footerTgBtn'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.href = url;
+      });
+    }
+
+    function renderJkChats() {
+      const container = document.getElementById('jkChatsContainer');
+      const selectedLower = (state.selectedJk || '').toLowerCase();
+      const sorted = [...JK_LIST].sort((a, b) => (a.name.toLowerCase() === selectedLower ? -1 : 0) - (b.name.toLowerCase() === selectedLower ? -1 : 0));
+      container.innerHTML = sorted.map((jk) => {
+        const isFeatured = jk.name.toLowerCase() === selectedLower;
+        return `
+          <a href="${jk.chatUrl}" target="_blank" rel="noopener noreferrer" class="jk-chat-item ${isFeatured ? 'featured' : ''}">
+            <span>ЖК «${escapeHtml(jk.name)}» ${isFeatured ? '<span class="jk-chat-badge">Ваш ЖК</span>' : ''}</span>
+            <span style="font-size:12px;color:var(--gold-light);">Открыть →</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function switchServiceTab(tab) {
+      document.getElementById('tabMinor').classList.toggle('active', tab === 'minor');
+      document.getElementById('tabMajor').classList.toggle('active', tab === 'major');
+      document.getElementById('panelMinor').classList.toggle('hidden', tab !== 'minor');
+      document.getElementById('panelMajor').classList.toggle('hidden', tab !== 'major');
+    }
+
+    function scrollToFormWithMode(mode) {
+      resetFormToStep1(); setLeadMode(mode);
+      document.getElementById('leadCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function openModal(id) {
+      if (id === 'managerLogModal') renderManagerLog();
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderManagerLog() {
+      const body = document.getElementById('managerLogBody');
+      if (state.leadsLog.length === 0) {
+        body.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13.5px;">Пока нет тестовых отправок. Заполните форму, чтобы увидеть сообщение для менеджера и JSON для Google Apps Script.</div>`;
+        return;
+      }
+      body.innerHTML = state.leadsLog.map((lead) => {
+        const isHot = lead.lead_type === 'hot';
+        const badgeText = isHot ? '🔥 ГОРЯЧАЯ ЗАЯВКА — СВЯЗАТЬСЯ' : '❄️ ХОЛОДНОЕ СОХРАНЕНИЕ СКИДКИ — НЕ ЗВОНИТЬ';
+        const sourceText = lead.source === '3d_toy' ? `3D-игрушка (${lead.promo_code || 'TOY10'})` : (lead.source === 'tg_chat' ? 'Шапка чата ЖК' : 'Прямой заход');
+        return `
+          <div class="log-entry">
+            <div class="log-tg-preview">
+              <div class="log-tg-bubble">
+                <div class="log-badge ${isHot ? 'hot' : 'cold'}">${badgeText}</div>
+                <div><strong>ID:</strong> ${lead.lead_id} · <strong>Скидка:</strong> ${lead.applied_discount}</div>
+                <div><strong>Источник:</strong> ${sourceText}</div>
+                <div><strong>ЖК:</strong> ${escapeHtml(lead.jk)}</div>
+                <div><strong>Имя:</strong> ${escapeHtml(lead.name)}</div>
+                <div><strong>Телефон:</strong> ${lead.phone_normalized}</div>
+                ${lead.tasks.length ? `<div><strong>Задачи:</strong> ${lead.tasks.map(escapeHtml).join(', ')}</div>` : ''}
+                ${lead.future_need ? `<div><strong>На будущее:</strong> ${escapeHtml(lead.future_need)}</div>` : ''}
+                ${lead.birthday ? `<div><strong>Дата рождения:</strong> ${lead.birthday}</div>` : ''}
+                ${lead.comment ? `<div><strong>Комментарий:</strong> ${escapeHtml(lead.comment)}</div>` : ''}
+              </div>
+            </div>
+            <pre class="log-json">${escapeHtml(JSON.stringify(lead, null, 2))}</pre>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function safeJsonParse(str) { try { return str ? JSON.parse(str) : null; } catch (e) { return null; } }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
