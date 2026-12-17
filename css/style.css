@@ -198,6 +198,9 @@ dialog h2{font-size:28px;margin:4px 30px 18px 0}
 .close{position:absolute;right:14px;top:10px;font-size:30px;width:40px;height:40px}
 .policy h4{font-size:15px;margin:16px 0 6px}
 .policy p{font-size:14px}
+.policy ul{font-size:14px;margin:6px 0 8px;padding-left:20px}
+.policy li{margin:3px 0}
+.policy-date{color:#0b322a99;font-size:13px!important}
 dialog .btn{margin-top:20px}
 
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
