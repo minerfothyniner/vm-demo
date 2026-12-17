@@ -73,6 +73,27 @@ function setupBirthdayTrigger() {
   ScriptApp.newTrigger('checkBirthdays').timeBased().everyDays(1).atHour(10).inTimezone(CONFIG.TIMEZONE).create();
 }
 
+/**
+ * Помощник для настройки Telegram: показывает в журнале ID чатов, где боту писали.
+ * 1) Впишите BOT_TOKEN в свойства скрипта. 2) Менеджер пишет боту /start
+ *    (или бота добавляют в группу и пишут там любое сообщение).
+ * 3) Запустите эту функцию -> Журнал выполнения -> скопируйте нужный ID в CHAT_ID.
+ */
+function showTelegramChats() {
+  const token = PropertiesService.getScriptProperties().getProperty('BOT_TOKEN');
+  if (!token) { console.log('Сначала добавьте BOT_TOKEN в свойства скрипта'); return; }
+  const res = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates', { muteHttpExceptions: true }).getContentText());
+  if (!res.ok) { console.log('Ошибка Telegram: ' + res.description + ' (если подключён вебхук — getUpdates не работает)'); return; }
+  const seen = {};
+  (res.result || []).forEach(u => {
+    const m = u.message || u.channel_post || u.my_chat_member || {};
+    const c = m.chat; if (!c || seen[c.id]) return;
+    seen[c.id] = true;
+    console.log('CHAT_ID = ' + c.id + '   ←  ' + (c.title || [c.first_name, c.last_name].filter(Boolean).join(' ')) + (c.username ? ' (@' + c.username + ')' : '') + ' [' + c.type + ']');
+  });
+  if (!Object.keys(seen).length) console.log('Сообщений нет. Напишите боту /start и запустите функцию ещё раз.');
+}
+
 /** Запустите вручную, чтобы проверить уведомления (Telegram и/или почта). */
 function testNotification() {
   notify_('✅ <b>Тест уведомлений</b>\nБэкенд лендинга «Вежливые мастера» настроен.', false, 'Тест уведомлений');
@@ -138,8 +159,8 @@ function createLead_(p) {
 
     const now = new Date();
     const createdAt = Utilities.formatDate(now, CONFIG.TIMEZONE, 'dd.MM.yyyy HH:mm:ss');
-    const client = findOrCreateClient_(clients, { phone, name, jk, source, createdAt });
-    discount = client.completedOrders >= 1 ? '5%' : '15%';
+    findOrCreateClient_(clients, { phone, name, jk, source, createdAt });
+    discount = countCompletedOrders_(leads, phone) >= 1 ? '5%' : '15%';
     leadId = generateLeadId_(leads, now);
     couponId = 'LP-' + phone.slice(-5);
 
@@ -249,23 +270,45 @@ function getSpreadsheet_() {
   return ss;
 }
 
+/** Скидка считается прямо по листу «Заявки» — не зависит от формул и локали таблицы. */
+function countCompletedOrders_(leadsSheet, phone) {
+  const last = leadsSheet.getLastRow();
+  if (last < 2) return 0;
+  return leadsSheet.getRange(2, 4, last - 1, 10).getValues() // D..M
+    .filter(r => normalizePhone_(r[0]) === phone && String(r[9]).trim() === 'Выполнена').length;
+}
+
 function findOrCreateClient_(sheet, d) {
   const last = sheet.getLastRow();
   if (last >= 2) {
-    const rows = sheet.getRange(2, 1, last - 1, 7).getValues();
-    for (let i = 0; i < rows.length; i++) {
-      if ((normalizePhone_(rows[i][0]) || String(rows[i][0]).trim()) === d.phone) {
-        return { row: i + 2, completedOrders: Number(rows[i][6]) || 0 };
-      }
+    const phones = sheet.getRange(2, 1, last - 1, 1).getValues();
+    for (let i = 0; i < phones.length; i++) {
+      if ((normalizePhone_(phones[i][0]) || String(phones[i][0]).trim()) === d.phone) return { row: i + 2 };
     }
   }
   const row = last + 1;
   sheet.getRange(row, 1).setNumberFormat('@');
   sheet.getRange(row, 3).setNumberFormat('@');
-  sheet.getRange(row, 1, 1, 9).setValues([[d.phone, safe_(d.name), '', safe_(d.jk), '', d.source,
+  sheet.getRange(row, 1, 1, 6).setValues([[d.phone, safe_(d.name), '', safe_(d.jk), '', d.source]]);
+  setClientFormulas_(sheet, row);
+  sheet.getRange(row, 9).setValue(d.createdAt);
+  return { row: row };
+}
+
+/** setFormulas принимает английский синтаксис с запятыми при любой локали таблицы. */
+function setClientFormulas_(sheet, row) {
+  sheet.getRange(row, 7, 1, 2).setFormulas([[
     `=COUNTIFS('${CONFIG.SHEETS.LEADS}'!D:D, A${row}, '${CONFIG.SHEETS.LEADS}'!M:M, "Выполнена")`,
-    `=IF(G${row}>=1, "5%", "15%")`, d.createdAt]]);
-  return { row: row, completedOrders: 0 };
+    `=IF(G${row}>=1, "5%", "15%")`
+  ]]);
+}
+
+/** Однократно: перезаписать формулы у уже созданных клиентов (если видите #ERROR!). */
+function repairClientFormulas() {
+  const sheet = getSpreadsheet_().getSheetByName(CONFIG.SHEETS.CLIENTS);
+  for (let r = 2; r <= sheet.getLastRow(); r++) {
+    if (String(sheet.getRange(r, 1).getValue()).trim()) setClientFormulas_(sheet, r);
+  }
 }
 
 function updateClientBirthday_(sheet, phone, bday) {
