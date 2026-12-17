@@ -30,15 +30,17 @@ window.VM_CONFIG = {
 
   // Группы и чаты. Пустой url = пункт не показывается.
   COMMUNITIES: {
+    // Нужны ссылки-приглашения вида https://t.me/+XXXX (ссылки web.telegram.org/k/#-... работают только у участников)
     telegram: [
       { title: 'Соседи | м. Шелепиха и Звенигородская', sub: 'Соседский чат в Telegram', url: '' },
-      { title: 'Соседи | м. Дмитровская', sub: 'Савёловский Сити, D1, Симфония 34 и рядом', url: '' },
-      { title: 'LALAPART | Вежливые мастера', sub: 'Официальная группа сервиса', url: 'https://t.me/+m75M3WzGA1hkYzdi' }
+      { title: 'Соседи | м. Дмитровская', sub: 'Савёловский Сити, D1, Симфония 34 и рядом', url: 'https://t.me/+m75M3WzGA1hkYzdi' }, // проверено: «Соседи | м. Дмитровская»
+      { title: 'LALAPART | Вежливые мастера', sub: 'Официальная группа сервиса', url: '' }
     ],
+    // ПОРЯДОК ДВУХ СОСЕДСКИХ ЧАТОВ НЕ ПОДТВЕРЖДЁН — уточнить, какая ссылка какому району
     max: [
-      { title: 'Соседи | м. Шелепиха и Звенигородская', sub: 'Беседа жителей в MAX', url: '' },
-      { title: 'Соседи | м. Дмитровская', sub: 'Беседа жителей в MAX', url: '' },
-      { title: 'LALAPART | Вежливые мастера', sub: 'Официальное сообщество в MAX', url: '' }
+      { title: 'Соседи | м. Шелепиха и Звенигородская', sub: 'Беседа жителей в MAX', url: 'https://max.ru/join/_Fd1CWdv1AQj1yoaUNgKp3pbb_B159PhlZXud3gUYco' },
+      { title: 'Соседи | м. Дмитровская', sub: 'Беседа жителей в MAX', url: 'https://max.ru/join/M3d6traz0aeopWpkdV7hERfSiOxnsnqJc41hR6wSBvE' },
+      { title: 'LALAPART | Вежливые мастера', sub: 'Официальное сообщество в MAX', url: 'https://max.ru/join/0SpQu9YQWh4zggYG6mDyI9Eee6F_vj2dyP16FKR2auo' }
     ],
     whatsapp: [
       { title: 'Соседи | м. Шелепиха и Звенигородская', sub: 'Группа жителей в WhatsApp', url: '' },
