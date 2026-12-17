@@ -14,6 +14,8 @@
  * Если не задано ни то, ни другое — заявки просто пишутся в таблицу.
  */
 
+const CODE_VERSION = '2026-12-17.3'; // видно в ответе GET — так проверяем, что развёрнута свежая версия
+
 const CONFIG = {
   SPREADSHEET_ID: '', // пусто, если скрипт создан из таблицы (Расширения -> Apps Script)
   TIMEZONE: 'Europe/Moscow',
@@ -108,7 +110,7 @@ function doGet() {
     const complexes = sheet.getDataRange().getValues().slice(1)
       .filter(r => r[1] && (r[3] === true || String(r[3]).toUpperCase() === 'TRUE'))
       .map(r => ({ slug: String(r[0] || '').trim(), name: String(r[1]).trim(), chat_url: String(r[2] || '').trim() }));
-    return json_({ ok: true, complexes: complexes });
+    return json_({ ok: true, version: CODE_VERSION, complexes: complexes });
   } catch (err) {
     console.error('doGet', err);
     return json_({ ok: false, error: 'Ошибка сервера' });
@@ -168,6 +170,7 @@ function createLead_(p) {
     leads.getRange(row, 4).setNumberFormat('@');
     leads.getRange(row, 1, 1, 13).setValues([[leadId, createdAt, leadType, phone, safe_(name), safe_(jk),
       '', '', '', source, promo, discount, 'Новая']]);
+    recalcClient_(ss, phone);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -270,7 +273,10 @@ function getSpreadsheet_() {
   return ss;
 }
 
-/** Скидка считается прямо по листу «Заявки» — не зависит от формул и локали таблицы. */
+/**
+ * Скидка считается скриптом по листу «Заявки», без формул в таблице
+ * (формулы ломаются из-за локали ru_RU: там разделитель «;», а не «,»).
+ */
 function countCompletedOrders_(leadsSheet, phone) {
   const last = leadsSheet.getLastRow();
   if (last < 2) return 0;
@@ -278,37 +284,57 @@ function countCompletedOrders_(leadsSheet, phone) {
     .filter(r => normalizePhone_(r[0]) === phone && String(r[9]).trim() === 'Выполнена').length;
 }
 
-function findOrCreateClient_(sheet, d) {
+function findClientRow_(sheet, phone) {
   const last = sheet.getLastRow();
-  if (last >= 2) {
-    const phones = sheet.getRange(2, 1, last - 1, 1).getValues();
-    for (let i = 0; i < phones.length; i++) {
-      if ((normalizePhone_(phones[i][0]) || String(phones[i][0]).trim()) === d.phone) return { row: i + 2 };
-    }
+  if (last < 2) return -1;
+  const phones = sheet.getRange(2, 1, last - 1, 1).getValues();
+  for (let i = 0; i < phones.length; i++) {
+    if ((normalizePhone_(phones[i][0]) || String(phones[i][0]).trim()) === phone) return i + 2;
   }
-  const row = last + 1;
+  return -1;
+}
+
+function findOrCreateClient_(sheet, d) {
+  const found = findClientRow_(sheet, d.phone);
+  if (found !== -1) return { row: found };
+  const row = sheet.getLastRow() + 1;
   sheet.getRange(row, 1).setNumberFormat('@');
   sheet.getRange(row, 3).setNumberFormat('@');
-  sheet.getRange(row, 1, 1, 6).setValues([[d.phone, safe_(d.name), '', safe_(d.jk), '', d.source]]);
-  setClientFormulas_(sheet, row);
-  sheet.getRange(row, 9).setValue(d.createdAt);
+  sheet.getRange(row, 1, 1, 9).setValues([[d.phone, safe_(d.name), '', safe_(d.jk), '', d.source, 0, '15%', d.createdAt]]);
   return { row: row };
 }
 
-/** setFormulas принимает английский синтаксис с запятыми при любой локали таблицы. */
-function setClientFormulas_(sheet, row) {
-  sheet.getRange(row, 7, 1, 2).setFormulas([[
-    `=COUNTIFS('${CONFIG.SHEETS.LEADS}'!D:D, A${row}, '${CONFIG.SHEETS.LEADS}'!M:M, "Выполнена")`,
-    `=IF(G${row}>=1, "5%", "15%")`
-  ]]);
+/** Записывает в «Клиенты» число выполненных заказов и текущую скидку. */
+function recalcClient_(ss, phone) {
+  const clients = ss.getSheetByName(CONFIG.SHEETS.CLIENTS);
+  const row = findClientRow_(clients, phone);
+  if (row === -1) return;
+  const n = countCompletedOrders_(ss.getSheetByName(CONFIG.SHEETS.LEADS), phone);
+  clients.getRange(row, 7, 1, 2).setValues([[n, n >= 1 ? '5%' : '15%']]);
 }
 
-/** Однократно: перезаписать формулы у уже созданных клиентов (если видите #ERROR!). */
-function repairClientFormulas() {
-  const sheet = getSpreadsheet_().getSheetByName(CONFIG.SHEETS.CLIENTS);
-  for (let r = 2; r <= sheet.getLastRow(); r++) {
-    if (String(sheet.getRange(r, 1).getValue()).trim()) setClientFormulas_(sheet, r);
-  }
+/** Простой триггер: менеджер меняет статус в «Заявках» -> пересчёт клиента. */
+function onEdit(e) {
+  try {
+    const sh = e.range.getSheet();
+    if (sh.getName() !== CONFIG.SHEETS.LEADS) return;
+    const c1 = e.range.getColumn(), c2 = c1 + e.range.getNumColumns() - 1;
+    if (13 < c1 || 13 > c2) return; // не задета колонка M (status)
+    const ss = sh.getParent();
+    const phones = sh.getRange(e.range.getRow(), 4, e.range.getNumRows(), 1).getValues();
+    const done = {};
+    phones.forEach(r => { const p = normalizePhone_(r[0]); if (p && !done[p]) { done[p] = true; recalcClient_(ss, p); } });
+  } catch (err) { console.error('onEdit', err); }
+}
+
+/** Однократно: пересчитать всех клиентов (и убрать старые формулы с #ERROR!). */
+function recalcAllClients() {
+  const ss = getSpreadsheet_();
+  const clients = ss.getSheetByName(CONFIG.SHEETS.CLIENTS);
+  const last = clients.getLastRow(); if (last < 2) return;
+  clients.getRange(2, 1, last - 1, 1).getValues().forEach(r => {
+    const p = normalizePhone_(r[0]); if (p) recalcClient_(ss, p);
+  });
 }
 
 function updateClientBirthday_(sheet, phone, bday) {
