@@ -5,7 +5,7 @@ window.VM_CONFIG = {
   // URL веб-приложения Google Apps Script (оканчивается на /exec).
   // Пока пусто — сайт работает в ТЕСТОВОМ режиме: заявки никуда не уходят.
   // При переходе на Python-бэкенд меняется только эта строка.
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbwDINezj_w_gNlrRYU7TzBrmZ0DSUhKkkhQlrohX8GIUEN5p4_BZeaZa7glCbuUsyM/exec',
 
   MANAGER_TG: 'Storozhenko_1',
   PHONE_DISPLAY: '+7 (903) 563-98-49',
