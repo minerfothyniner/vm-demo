@@ -30,6 +30,11 @@ img/              картинки
 | /fon | Фонвизинский |
 | /s34 | Симфония 34 |
 | /d1 | D1 |
+| /ss | Сердце Столицы |
+| /hl | Headliner |
+| /lp | Level Причальный |
+| /syc | Sydney City |
+| /syp | Sydney Prime |
 
 Новый ЖК: строка в «Справочник_ЖК» (slug, название) + строка в `tools/short_links.json`,
 затем `python tools/make_short_links.py` и коммит. Slug в обоих местах должен совпадать.

@@ -25,15 +25,20 @@ window.VM_CONFIG = {
     { slug: 'rustaveli14', name: 'Руставели 14' },
     { slug: 'fonvizinskiy', name: 'Фонвизинский' },
     { slug: 'simfoniya34', name: 'Симфония 34' },
-    { slug: 'd1', name: 'D1' }
+    { slug: 'd1', name: 'D1' },
+    { slug: 'serdtse', name: 'Сердце Столицы' },
+    { slug: 'headliner', name: 'Headliner' },
+    { slug: 'level-prichalny', name: 'Level Причальный' },
+    { slug: 'sydney-city', name: 'Sydney City' },
+    { slug: 'sydney-prime', name: 'Sydney Prime' }
   ],
 
   // Группы и чаты. Пустой url = пункт не показывается.
   COMMUNITIES: {
     // Нужны ссылки-приглашения вида https://t.me/+XXXX (ссылки web.telegram.org/k/#-... работают только у участников)
     telegram: [
-      { title: 'Соседи | м. Шелепиха и Звенигородская', sub: 'Соседский чат в Telegram', url: 'https://t.me/+Q4yN_D076PtkZjdi' },
-      { title: 'Соседи | м. Дмитровская', sub: 'Савёловский Сити, D1, Симфония 34 и рядом', url: 'https://t.me/+m75M3WzGA1hkYzdi' },
+      { title: 'Соседи | м. Шелепиха и Звенигородская', sub: 'Сердце Столицы, Headliner, Level Причальный, Sydney City и Prime', url: 'https://t.me/+Q4yN_D076PtkZjdi' },
+      { title: 'Соседи | м. Дмитровская', sub: 'Савёловский Сити, Шереметьевский, Фонвизинский, Руставели 14, Симфония 34, D1', url: 'https://t.me/+m75M3WzGA1hkYzdi' },
       { title: 'LALAPART | Вежливые мастера', sub: 'Официальный канал сервиса', url: 'https://t.me/+jc9ngBrZuzlhYWRi' }
     ],
     max: [

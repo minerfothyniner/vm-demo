@@ -1,12 +1,52 @@
 {
   "_comment": "Короткие ссылки для QR: домен/КОД -> сайт с метками. После правки запустить: python tools/make_short_links.py",
   "links": {
-    "q":    { "src": "3d_toy" },
-    "sav":  { "src": "3d_toy", "jk": "savelovskiy" },
-    "sher": { "src": "3d_toy", "jk": "sheremetyevskiy" },
-    "r14":  { "src": "3d_toy", "jk": "rustaveli14" },
-    "fon":  { "src": "3d_toy", "jk": "fonvizinskiy" },
-    "s34":  { "src": "3d_toy", "jk": "simfoniya34" },
-    "d1":   { "src": "3d_toy", "jk": "d1" }
+    "q": {
+      "src": "3d_toy"
+    },
+    "sav": {
+      "src": "3d_toy",
+      "jk": "savelovskiy"
+    },
+    "sher": {
+      "src": "3d_toy",
+      "jk": "sheremetyevskiy"
+    },
+    "r14": {
+      "src": "3d_toy",
+      "jk": "rustaveli14"
+    },
+    "fon": {
+      "src": "3d_toy",
+      "jk": "fonvizinskiy"
+    },
+    "s34": {
+      "src": "3d_toy",
+      "jk": "simfoniya34"
+    },
+    "d1": {
+      "src": "3d_toy",
+      "jk": "d1"
+    },
+    "ss": {
+      "src": "3d_toy",
+      "jk": "serdtse"
+    },
+    "hl": {
+      "src": "3d_toy",
+      "jk": "headliner"
+    },
+    "lp": {
+      "src": "3d_toy",
+      "jk": "level-prichalny"
+    },
+    "syc": {
+      "src": "3d_toy",
+      "jk": "sydney-city"
+    },
+    "syp": {
+      "src": "3d_toy",
+      "jk": "sydney-prime"
+    }
   }
 }

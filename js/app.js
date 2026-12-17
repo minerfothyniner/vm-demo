@@ -6,7 +6,7 @@
 
   var LS_TRAFFIC = 'vm_traffic_v3';
   var LS_CLIENT = 'vm_client_v3';
-  var LS_JK = 'vm_jk_cache_v1';
+  var LS_JK = 'vm_jk_cache_v2';
   var JK_TTL = 24 * 60 * 60 * 1000;
   var SOURCES = ['3d_toy', 'tg_chat', 'max_chat', 'wa_chat', 'direct'];
 
