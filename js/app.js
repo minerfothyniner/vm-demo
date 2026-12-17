@@ -215,7 +215,14 @@
   }
 
   // ---------------------------------------------------------------- communities
+  function hasLinks(p) { return (C.COMMUNITIES[p] || []).some(function (c) { return c.url; }); }
   function renderCommunities() {
+    // вкладки площадок без единой ссылки не показываем
+    $$('.mtabs button').forEach(function (b) { b.hidden = !hasLinks(b.dataset.platform); });
+    if (!hasLinks(state.platform)) {
+      var first = $$('.mtabs button').filter(function (b) { return !b.hidden; })[0];
+      if (first) state.platform = first.dataset.platform;
+    }
     var items = (C.COMMUNITIES[state.platform] || []).filter(function (c) { return c.url; });
     $('#commList').innerHTML = items.length
       ? items.map(function (c) {
