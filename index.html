@@ -11,7 +11,7 @@
 <meta property="og:description" content="Ремонт, уборка и сервис уровня отеля в вашем ЖК. −15% на первый заказ по промокоду LALAPART.">
 <meta property="og:image" content="img/flat.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='12' fill='%23082c25'/%3E%3Cpath d='M8 40V22L26 9l18 13v18M14 42V24l12 12 12-12v18' fill='none' stroke='%23efd095' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -52,13 +52,14 @@
 
   <div class="hero-grid">
     <div class="intro">
-      <small>Москва &nbsp;/&nbsp; Экосистема LALAPART</small>
-      <h1>Ремонт и уборка<br><em>в вашем ЖК</em></h1>
+      <small id="heroKicker">Москва &nbsp;/&nbsp; Экосистема LALAPART</small>
+      <h1>Ремонт и уборка<br><em id="heroJk">в вашем ЖК</em></h1>
       <p class="lead">Больше не нужно искать мастера. Берём всё на себя: от оценки по фото до проверки результата.</p>
       <div class="promo" id="promoBadge">
         <b>−15%</b>
-        <span id="promoText">на первый заказ по промокоду <strong>LALAPART</strong> и 5% на все следующие</span>
+        <span><span id="promoLead"></span><span id="promoText">на первый заказ по промокоду <strong>LALAPART</strong> и 5% на все следующие</span></span>
       </div>
+      <a id="jkChat" class="chip-btn jk-chat" target="_blank" rel="noopener" hidden><svg><use href="#tg"/></svg><span>Чат соседей</span></a>
       <ul class="jk-pills" id="jkPills" aria-label="Наши ЖК"></ul>
     </div>
 
@@ -283,7 +284,7 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/config.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>

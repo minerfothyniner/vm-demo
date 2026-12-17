@@ -42,6 +42,9 @@ p{font-size:clamp(16px,1.25vw,20px);line-height:1.52;opacity:.9}
 .promo strong{color:var(--g)}
 .jk-pills{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .jk-pills li{font-size:13px;border:1px solid #fff3;border-radius:30px;padding:6px 12px;opacity:.85}
+.jk-pills li.on{background:var(--g);color:var(--d);border-color:var(--g);opacity:1;font-weight:600}
+.jk-chat{margin-top:16px;color:var(--g);width:max-content;max-width:100%}
+.jk-chat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- REPEAT BANNER ---------- */
 .repeat{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:16px;background:#efd09518;border:1px solid #efd09555}
@@ -218,6 +221,10 @@ dialog .btn{margin-top:20px}
   .promo b{font-size:32px}
   .promo span{font-size:14px}
   .jk-pills{display:none}
+  .personal h1{font-size:clamp(32px,8.6vw,50px);margin:14px 0 10px}
+  .personal .lead{display:none}
+  .personal .promo{margin-top:12px}
+  .jk-chat{margin-top:12px}
   .split,.steps,.comm{grid-template-columns:1fr;gap:30px}
   .steps:before{width:1px;height:100%}
   .steps{margin:36px 0 30px;padding-left:6px}

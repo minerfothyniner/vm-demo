@@ -101,7 +101,7 @@
     if (!C.API_URL) return Promise.resolve();
     return fetch(C.API_URL).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.ok && Array.isArray(j.complexes) && j.complexes.length) {
-        state.jkList = j.complexes.map(function (c) { return { slug: c.slug, name: c.name }; });
+        state.jkList = j.complexes.map(function (c) { return { slug: c.slug, name: c.name, chat: c.chat_url || '' }; });
         ls(LS_JK, { at: Date.now(), list: state.jkList });
       }
     }).catch(function () { /* остаёмся на встроенном списке */ });
@@ -111,22 +111,42 @@
   function initTraffic() {
     var p = new URLSearchParams(location.search);
     var src = p.get('src');
-    var saved = ls(LS_TRAFFIC);
+    var saved = ls(LS_TRAFFIC) || {};
+    var jk = (p.get('jk') || '').toLowerCase();
+    state.urlJk = /^[a-z0-9_-]{1,40}$/.test(jk) ? jk : '';
     if (src && SOURCES.indexOf(src) !== -1) {
       state.source = src;
       var promo = (p.get('promo') || '').toUpperCase();
       state.promo = /^[A-Z0-9]{3,20}$/.test(promo) ? promo : C.PROMO_CODE;
-      ls(LS_TRAFFIC, { source: state.source, promo: state.promo, at: Date.now() });
-    } else if (saved && SOURCES.indexOf(saved.source) !== -1) {
+    } else if (SOURCES.indexOf(saved.source) !== -1) {
       state.source = saved.source; state.promo = saved.promo || C.PROMO_CODE;
     }
-    state.urlJk = p.get('jk');
+    // ЖК из QR запоминаем: при повторном заходе страница остаётся «своей»
+    state.jkSlug = state.urlJk || saved.jk || '';
+    if (src || state.urlJk) ls(LS_TRAFFIC, { source: state.source, promo: state.promo, jk: state.jkSlug, at: Date.now() });
   }
 
-  function applyUrlJk() {
-    if (!state.urlJk) return;
-    var m = state.jkList.filter(function (j) { return j.slug === state.urlJk; })[0];
-    if (m) { setJk(m.name); state.jkFromUrl = true; show($('#jkAutoTag'), true); }
+  // Персонализация страницы под ЖК (ссылка из QR конкретного ЖК)
+  function applyJk() {
+    if (!state.jkSlug) return;
+    var m = state.jkList.filter(function (j) { return j.slug === state.jkSlug; })[0];
+    if (!m) return;
+    var input = $('#jkInput');
+    if (!input.value.trim() || input.value.trim() === m.name) {
+      setJk(m.name); state.jkFromUrl = true; show($('#jkAutoTag'), true);
+    }
+    $('.intro').classList.add('personal');
+    $('#heroKicker').textContent = 'Москва / ЖК «' + m.name + '»';
+    $('#heroJk').textContent = 'в ЖК «' + m.name + '»';
+    $('#promoLead').textContent = 'Для жителей ЖК «' + m.name + '»: ';
+    document.title = 'Вежливые мастера в ЖК «' + m.name + '» | Ремонт, уборка и сервис';
+    $$('#jkPills li').forEach(function (li) { li.classList.toggle('on', li.textContent === m.name); });
+    var chat = $('#jkChat');
+    if (m.chat && /^https:\/\/(t\.me|max\.ru)\//.test(m.chat)) {
+      chat.href = m.chat;
+      $('span', chat).textContent = 'Чат соседей ЖК «' + m.name + '»';
+      show(chat, true);
+    } else show(chat, false);
   }
 
   // ---------------------------------------------------------------- telegram link
@@ -543,8 +563,8 @@
   initPhoneMask();
   setMode('hot');
   bind();
-  applyUrlJk();
+  applyJk();
   checkRepeat();
   updateTgLinks();
-  loadJkList().then(function () { renderJkPills(); applyUrlJk(); });
+  loadJkList().then(function () { renderJkPills(); applyJk(); });
 })();
