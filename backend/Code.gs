@@ -14,7 +14,7 @@
  * Если не задано ни то, ни другое — заявки просто пишутся в таблицу.
  */
 
-const CODE_VERSION = '2026-12-18.1'; // видно в ответе GET — так проверяем, что развёрнута свежая версия
+const CODE_VERSION = '2026-12-18.2'; // видно в ответе GET — так проверяем, что развёрнута свежая версия
 
 const CONFIG = {
   SPREADSHEET_ID: '', // пусто, если скрипт создан из таблицы (Расширения -> Apps Script)
@@ -37,6 +37,9 @@ const SOURCE_LABELS = {
   'wa_chat': 'Чат WhatsApp',
   'direct': 'Прямой заход'
 };
+
+const LEAD_TYPES = ['hot', 'cold', 'manage']; // manage — заявка на управление объектом недвижимости
+const OBJECT_TYPES = { residential: 'жилой объект', commercial: 'коммерческий объект' };
 
 const DEFAULT_COMPLEXES = [
   ['savelovskiy', 'Савёловский Сити', '', true],
@@ -145,12 +148,14 @@ function createLead_(p) {
 
   const phone = normalizePhone_(p.phone);
   if (!phone) return json_({ ok: false, error: 'некорректный номер телефона' });
-  const leadType = p.lead_type === 'cold' ? 'cold' : 'hot';
+  const leadType = LEAD_TYPES.indexOf(p.lead_type) !== -1 ? p.lead_type : 'hot';
+  const isManage = leadType === 'manage';
+  const objectType = isManage ? (OBJECT_TYPES[p.object_type] ? p.object_type : 'residential') : '';
   const name = clean_(p.name, 100);
   const jk = clean_(p.jk, 150);
   const source = SOURCE_LABELS[p.source] ? p.source : 'direct';
   const promo = /^[A-Z0-9]{3,20}$/.test(String(p.promo_code || '')) ? String(p.promo_code) : CONFIG.DEFAULT_PROMO;
-  if (name.length < 2 || jk.length < 2) return json_({ ok: false, error: 'заполните имя и ЖК' });
+  if (name.length < 2 || jk.length < 2) return json_({ ok: false, error: isManage ? 'заполните имя и адрес объекта' : 'заполните имя и ЖК' });
 
   // Защита от двойного нажатия: тот же номер + тот же тип за минуту -> тот же ответ
   const cache = CacheService.getScriptCache();
@@ -180,7 +185,8 @@ function createLead_(p) {
     const row = leads.getLastRow() + 1;
     leads.getRange(row, 4).setNumberFormat('@');
     leads.getRange(row, 1, 1, 13).setValues([[leadId, createdAt, leadType, phone, safe_(name), safe_(jk),
-      '', '', '', source, promo, discount, 'Новая']]);
+      isManage ? 'Управление: ' + OBJECT_TYPES[objectType] : '', '', '',
+      source, isManage ? '' : promo, isManage ? '' : discount, 'Новая']]);
     recalcClient_(ss, phone);
     SpreadsheetApp.flush();
     countLead_(cache, phone, now);
@@ -189,16 +195,28 @@ function createLead_(p) {
   }
 
   const isHot = leadType === 'hot';
-  notify_([
-    isHot ? '🔥 <b>ГОРЯЧАЯ ЗАЯВКА — перезвонить до 15 минут</b>' : '❄️ <b>СОХРАНЕНИЕ СКИДКИ (не звонить)</b>',
-    '<b>ID:</b> ' + esc_(leadId),
-    '<b>Имя:</b> ' + esc_(name),
-    '<b>Телефон:</b> +' + phone,
-    '<b>ЖК:</b> ' + esc_(jk),
-    '<b>Скидка:</b> ' + discount + (discount === '15%' ? ' (первый заказ)' : ' (постоянный клиент)'),
-    '<b>Источник:</b> ' + esc_(SOURCE_LABELS[source]),
-    '<b>Купон:</b> ' + couponId
-  ].join('\n'), !isHot, (isHot ? 'Горячая заявка ' : 'Сохранение скидки ') + leadId);
+  if (isManage) {
+    notify_([
+      '🏢 <b>УПРАВЛЕНИЕ ОБЪЕКТОМ — связаться с собственником</b>',
+      '<b>ID:</b> ' + esc_(leadId),
+      '<b>Объект:</b> ' + OBJECT_TYPES[objectType],
+      '<b>Адрес:</b> ' + esc_(jk),
+      '<b>Имя:</b> ' + esc_(name),
+      '<b>Телефон:</b> +' + phone,
+      '<b>Источник:</b> ' + esc_(SOURCE_LABELS[source])
+    ].join('\n'), false, 'Управление объектом ' + leadId);
+  } else {
+    notify_([
+      isHot ? '🔥 <b>ГОРЯЧАЯ ЗАЯВКА — перезвонить до 15 минут</b>' : '❄️ <b>СОХРАНЕНИЕ СКИДКИ (не звонить)</b>',
+      '<b>ID:</b> ' + esc_(leadId),
+      '<b>Имя:</b> ' + esc_(name),
+      '<b>Телефон:</b> +' + phone,
+      '<b>ЖК:</b> ' + esc_(jk),
+      '<b>Скидка:</b> ' + discount + (discount === '15%' ? ' (первый заказ)' : ' (постоянный клиент)'),
+      '<b>Источник:</b> ' + esc_(SOURCE_LABELS[source]),
+      '<b>Купон:</b> ' + couponId
+    ].join('\n'), !isHot, (isHot ? 'Горячая заявка ' : 'Сохранение скидки ') + leadId);
+  }
 
   const resp = { ok: true, lead_id: leadId, applied_discount: discount, coupon_id: couponId };
   cache.put(dedupKey, JSON.stringify(resp), CONFIG.DEDUP_SECONDS);

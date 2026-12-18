@@ -18,8 +18,10 @@
     { name: 'Чистка кондиционеров', desc: 'Сезонная глубокая чистка, дезинфекция и заправка кондиционеров без грязи в комнате.' },
     { name: 'Сборка и реставрация мебели', desc: 'Соберём и выровняем фасады, заменим фурнитуру, устраним сколы и потёртости.' },
     { name: 'Ремонт под ключ', desc: 'Косметический и капитальный ремонт, хоумстейджинг. Осмотр, смета до старта, поэтапная оплата, фотоотчёты, договор и гарантия.' },
-    { name: 'Подписка LALAPART', desc: 'Ежемесячное обслуживание квартиры: регулярные осмотры, ремонт, уборка, управление арендой. Сохраняет состояние и стоимость объекта.', point: [44, 16] }
+    { name: 'Подписка LALAPART', desc: 'Ежемесячное обслуживание квартиры: регулярные осмотры, ремонт, уборка, управление арендой. Сохраняет состояние и стоимость объекта.', point: [44, 16] },
+    { name: 'Управление недвижимостью', mode: 'manage', desc: 'Берём в управление жилые и коммерческие объекты: поиск арендаторов, заселение, уборка и ремонт между арендаторами, отчёты собственнику.' }
   ];
+  var OBJ_LABELS = { residential: 'жилой объект', commercial: 'коммерческий объект' };
 
   var LOADED_AT = Date.now(); // для защиты от ботов: сколько заполняли форму
   var state = {
@@ -153,14 +155,16 @@
   // ---------------------------------------------------------------- telegram link
   // full = заявка целиком (имя, телефон) — для запасной отправки, когда сервер недоступен
   function tgUrl(full) {
+    var manage = state.mode === 'manage';
     var parts = full
       ? ['Здравствуйте! Не получилось отправить заявку на сайте «Вежливые мастера», отправляю сюда.',
-         state.mode === 'hot' ? 'Нужен мастер, перезвоните мне.' : 'Хочу закрепить скидку 15%, звонить не нужно.']
+         manage ? 'Хочу передать в управление ' + OBJ_LABELS[objType()] + '.'
+           : state.mode === 'hot' ? 'Нужен мастер, перезвоните мне.' : 'Хочу закрепить скидку 15%, звонить не нужно.']
       : ['Здравствуйте! Пишу с сайта «Вежливые мастера».'];
-    parts.push('Промокод ' + state.promo + ' (−15% на первый заказ).');
+    if (!manage) parts.push('Промокод ' + state.promo + ' (−15% на первый заказ).');
     if (state.source === '3d_toy') parts.push('Нашёл вас по QR-коду на игрушке.');
     var jk = $('#jkInput') ? $('#jkInput').value.trim() : '';
-    if (jk) parts.push('Мой ЖК: ' + jk + '.');
+    if (jk) parts.push((manage ? 'Адрес объекта: ' : 'Мой ЖК: ') + jk + '.');
     if (state.preService) parts.push('Интересует: ' + state.preService + '.');
     if (full) {
       var name = $('#nameInput').value.trim(), phone = $('#phoneInput').value.trim();
@@ -209,7 +213,7 @@
     var list = $('#serviceList'), room = $('.room');
     list.innerHTML = SERVICES.map(function (s, i) {
       return '<details name="service"' + (i === 0 ? ' open' : '') + '><summary>' + esc(s.name) + '</summary><p>' + esc(s.desc) +
-        '</p><button type="button" data-scroll-form="hot" data-service="' + esc(s.name) + '">Оставить заявку</button></details>';
+        '</p><button type="button" data-scroll-form="' + (s.mode || 'hot') + '" data-service="' + (s.mode ? '' : esc(s.name)) + '">Оставить заявку</button></details>';
     }).join('');
     var dets = $$('details', list);
     SERVICES.forEach(function (s, i) {
@@ -239,7 +243,7 @@
     });
     sync();
 
-    $('#taskChips').innerHTML = SERVICES.map(function (s) {
+    $('#taskChips').innerHTML = SERVICES.filter(function (s) { return !s.mode; }).map(function (s) {
       return '<button type="button" class="chip" aria-pressed="false" data-tag="' + esc(s.name) + '">' + esc(s.name) + '</button>';
     }).join('');
   }
@@ -340,15 +344,28 @@
   }
 
   // ---------------------------------------------------------------- mode
+  function objType() {
+    var r = $('input[name=objType]:checked');
+    return r && OBJ_LABELS[r.value] ? r.value : 'residential';
+  }
+  var MODES = {
+    hot: { hint: 'Менеджер перезвонит в течение 15 минут и сориентирует по стоимости.', submit: 'Вызвать мастера со скидкой 15%' },
+    cold: { hint: 'Без звонков. Закрепим скидку 15% за вашим номером и выдадим карту скидки.', submit: 'Закрепить скидку 15%' },
+    manage: { hint: 'Возьмём жилой или коммерческий объект в управление: аренда, обслуживание, ремонт, отчёты. Менеджер свяжется и обсудит условия.', submit: 'Обсудить управление объектом' }
+  };
   function setMode(mode) {
+    if (!MODES[mode]) mode = 'hot';
     state.mode = mode;
     $$('.seg button').forEach(function (b) {
       var on = b.dataset.mode === mode; b.classList.toggle('active', on); b.setAttribute('aria-checked', on);
     });
-    $('#modeHint').textContent = mode === 'hot'
-      ? 'Менеджер перезвонит в течение 15 минут и сориентирует по стоимости.'
-      : 'Без звонков. Закрепим скидку 15% за вашим номером и выдадим карту скидки.';
-    $('#submitText').textContent = mode === 'hot' ? 'Вызвать мастера со скидкой 15%' : 'Закрепить скидку 15%';
+    $('#modeHint').textContent = MODES[mode].hint;
+    $('#submitText').textContent = MODES[mode].submit;
+    var manage = mode === 'manage';
+    show($('#objType'), manage);
+    $('#jkLabel').textContent = manage ? 'Адрес объекта' : 'Ваш ЖК или адрес';
+    $('#jkInput').placeholder = manage ? 'Улица и дом или название ЖК' : 'Выберите ЖК или введите адрес';
+    updateTgLinks();
   }
 
   // ---------------------------------------------------------------- step 1
@@ -382,6 +399,7 @@
       company_hp: $('#companyHp').value,
       form_ms: Date.now() - LOADED_AT,
       lead_type: state.mode,
+      object_type: state.mode === 'manage' ? objType() : '',
       name: client.name,
       phone: client.phone,
       jk: client.jk,
@@ -391,9 +409,12 @@
       client.discount = res.applied_discount || '15%';
       client.couponId = res.coupon_id || ('LP-' + client.phoneNormalized.slice(-5));
       state.lead = { id: res.lead_id, type: state.mode, client: client };
-      ls(LS_CLIENT, client);
       $('#step1').hidden = true;
-      if (state.mode === 'hot') showHot(client); else showCold(client);
+      if (state.mode === 'manage') { showManage(client); }
+      else {
+        ls(LS_CLIENT, client); // карта скидки и «С возвращением» — только для заявок на услуги
+        if (state.mode === 'hot') showHot(client); else showCold(client);
+      }
       $('#leadCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }).catch(function (err) {
       var box = $('#netErr');
@@ -406,6 +427,12 @@
   }
 
   // ---------------------------------------------------------------- step 2
+  function showManage(c) {
+    show($('#step2Manage'), true); show($('#step2Hot'), false); show($('#step2Cold'), false);
+    show($('#manageSaved'), false); show($('#manageErr'), false);
+    $('#manageComment').value = '';
+    $('#manageDesc').textContent = 'Менеджер свяжется по номеру ' + c.phone + ' и обсудит условия управления (с 9:00 до 21:00).';
+  }
   function showHot(c) {
     show($('#step2Hot'), true); show($('#step2Cold'), false);
     show($('#hotSaved'), false); show($('#hotErr'), false);
@@ -435,7 +462,7 @@
   }
 
   function resetForm() {
-    show($('#step2Hot'), false); show($('#step2Cold'), false);
+    show($('#step2Hot'), false); show($('#step2Cold'), false); show($('#step2Manage'), false);
     $('#step1').hidden = false; state.lead = null;
   }
 
@@ -449,7 +476,17 @@
     while (text.length > 1 && ctx.measureText(text + '…').width > max) text = text.slice(0, -1);
     return text + '…';
   }
+  // canvas не ждёт веб-шрифты сам: сначала грузим нужные начертания, потом рисуем
   function drawCoupon(id, d) {
+    paintCoupon(id, d);
+    if (!document.fonts || !document.fonts.load) return;
+    Promise.all([
+      document.fonts.load('bold 16px Montserrat', 'АБВ'),
+      document.fonts.load('16px Montserrat', 'АБВ'),
+      document.fonts.load('italic 600 40px "Cormorant Garamond"', 'АБВ')
+    ]).then(function () { paintCoupon(id, d); }, function () {});
+  }
+  function paintCoupon(id, d) {
     var cv = document.getElementById(id); if (!cv) return;
     var W = 720, H = 420, dpr = 2, ctx = cv.getContext('2d');
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -457,22 +494,22 @@
     rr(ctx, 0, 0, W, H, 26); ctx.fillStyle = bg; ctx.fill();
     ctx.strokeStyle = 'rgba(239,208,149,.45)'; ctx.lineWidth = 1.5; rr(ctx, 18, 18, W - 36, H - 36, 18); ctx.stroke();
     var gold = ctx.createLinearGradient(0, 0, W, 0); gold.addColorStop(0, '#e7bd77'); gold.addColorStop(.5, '#ffe4aa'); gold.addColorStop(1, '#e6ba71');
-    ctx.fillStyle = gold; ctx.font = 'bold 22px Arial'; ctx.fillText('ВЕЖЛИВЫЕ МАСТЕРА × LALAPART', 44, 66);
-    ctx.fillStyle = 'rgba(255,253,246,.6)'; ctx.font = '12px Arial'; ctx.fillText('ПЕРСОНАЛЬНАЯ КАРТА ЖИТЕЛЯ', 44, 88);
+    ctx.fillStyle = gold; ctx.font = 'bold 22px Montserrat, Arial'; ctx.fillText('ВЕЖЛИВЫЕ МАСТЕРА × LALAPART', 44, 66);
+    ctx.fillStyle = 'rgba(255,253,246,.6)'; ctx.font = '12px Montserrat, Arial'; ctx.fillText('ПЕРСОНАЛЬНАЯ КАРТА ЖИТЕЛЯ', 44, 88);
     var big = d.discount === '5%' ? '−5% постоянному клиенту' : '−15% на первый заказ';
-    var fs = 50; ctx.font = 'italic ' + fs + 'px Georgia, serif';
-    while (fs > 30 && ctx.measureText(big).width > W - 88) { fs -= 2; ctx.font = 'italic ' + fs + 'px Georgia, serif'; }
+    var fs = 50; ctx.font = 'italic 600 ' + fs + 'px "Cormorant Garamond", Georgia, serif';
+    while (fs > 30 && ctx.measureText(big).width > W - 88) { fs -= 2; ctx.font = 'italic 600 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; }
     ctx.fillStyle = '#fffdf6'; ctx.fillText(big, 44, 172);
-    ctx.fillStyle = '#efd095'; ctx.font = '17px Arial';
+    ctx.fillStyle = '#efd095'; ctx.font = '17px Montserrat, Arial';
     ctx.fillText('промокод ' + state.promo + ' · ремонт, уборка, химчистка · далее 5%', 44, 206);
     ctx.strokeStyle = 'rgba(239,208,149,.25)'; ctx.beginPath(); ctx.moveTo(44, 238); ctx.lineTo(W - 44, 238); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,253,246,.55)'; ctx.font = '11px Arial';
+    ctx.fillStyle = 'rgba(255,253,246,.55)'; ctx.font = '11px Montserrat, Arial';
     ctx.fillText('ВЛАДЕЛЕЦ', 44, 270); ctx.fillText('ЖИЛОЙ КОМПЛЕКС', 300, 270); ctx.fillText('КОД КАРТЫ', 540, 270);
-    ctx.fillStyle = '#fffdf6'; ctx.font = 'bold 17px Arial'; ctx.fillText(fit(ctx, d.name || 'Житель ЖК', 230), 44, 298);
-    ctx.font = '15px Arial'; ctx.fillStyle = 'rgba(255,253,246,.8)'; ctx.fillText(d.phone || '', 44, 322);
-    ctx.fillStyle = '#fffdf6'; ctx.font = 'bold 16px Arial'; ctx.fillText(fit(ctx, d.jk || 'Москва', 220), 300, 298);
+    ctx.fillStyle = '#fffdf6'; ctx.font = 'bold 17px Montserrat, Arial'; ctx.fillText(fit(ctx, d.name || 'Житель ЖК', 230), 44, 298);
+    ctx.font = '15px Montserrat, Arial'; ctx.fillStyle = 'rgba(255,253,246,.8)'; ctx.fillText(d.phone || '', 44, 322);
+    ctx.fillStyle = '#fffdf6'; ctx.font = 'bold 16px Montserrat, Arial'; ctx.fillText(fit(ctx, d.jk || 'Москва', 220), 300, 298);
     ctx.fillStyle = '#efd095'; ctx.font = 'bold 20px monospace'; ctx.fillText(d.couponId || '', 540, 300);
-    ctx.fillStyle = 'rgba(255,253,246,.55)'; ctx.font = '12.5px Arial';
+    ctx.fillStyle = 'rgba(255,253,246,.55)'; ctx.font = '12.5px Montserrat, Arial';
     ctx.fillText('Telegram @' + C.MANAGER_TG + '   ·   ' + C.PHONE_DISPLAY + '   ·   ежедневно 09:00–21:00', 44, 378);
   }
   function download(id) {
@@ -523,6 +560,10 @@
         comment: $('#hotComment').value.trim(),
         birthday: isoToRu($('#hotBirthday').value)
       }, $('#hotSaved'), $('#hotErr'));
+    });
+    $('#manageForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendUpdate(this, { comment: $('#manageComment').value.trim() }, $('#manageSaved'), $('#manageErr'));
     });
     $('#coldForm').addEventListener('submit', function (e) {
       e.preventDefault();

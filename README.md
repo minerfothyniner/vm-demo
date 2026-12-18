@@ -47,6 +47,21 @@ img/              картинки
 Слаги ЖК: savelovskiy, sheremetyevskiy, rustaveli14, fonvizinskiy, simfoniya34, d1,
 serdtse, headliner, level-prichalny, sydney-city, sydney-prime.
 
+## Типы заявок
+
+| `lead_type` | В форме | Что пишется | Telegram |
+|---|---|---|---|
+| `hot` | Нужен мастер | промокод, скидка | 🔥 со звуком |
+| `cold` | Сохранить скидку 15% | промокод, скидка, карта скидки | ❄️ без звука |
+| `manage` | Управление объектом | `object_type` (`residential`/`commercial`) → колонка `tasks` «Управление: …»; промокод и скидка пустые | 🏢 со звуком |
+
+Заявка на управление не сохраняет «карту скидки» в браузере и не показывает баннер «С возвращением».
+
+## Шрифты
+
+Cormorant Garamond (заголовки) и Montserrat (текст) лежат в `fonts/` (woff2, OFL, из Fontsource),
+подключены в начале `css/style.css`. К Google Fonts сайт не обращается — IP посетителей в Google не уходит.
+
 ## Защита от спама
 
 - Скрытое поле-ловушка `company_hp`: боты его заполняют, такие заявки молча отбрасываются.

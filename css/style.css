@@ -1,6 +1,13 @@
+/* Шрифты лежат у нас (OFL), без запросов к Google Fonts */
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/montserrat-cyrillic-wght-normal.woff2) format('woff2-variations');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/montserrat-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-display:swap;font-weight:300 700;src:url(../fonts/cormorant-garamond-cyrillic-wght-normal.woff2) format('woff2-variations');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-display:swap;font-weight:300 700;src:url(../fonts/cormorant-garamond-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-display:swap;font-weight:300 700;src:url(../fonts/cormorant-garamond-cyrillic-wght-italic.woff2) format('woff2-variations');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-display:swap;font-weight:300 700;src:url(../fonts/cormorant-garamond-latin-wght-italic.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;--g:#efd095;--g2:#e7bd77;--d:#0b322a;--bg:#f8f7f1;--x:max(6vw,(100vw - 1480px)/2);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--d);font:16px/1.4 Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--d);font:16px/1.45 'Montserrat',-apple-system,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;transition:.25s}
 button{background:none;border:none;padding:0}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -31,13 +38,13 @@ nav a:hover,.end a:hover,.phone:hover{color:var(--g)}
 small{display:flex;align-items:center;gap:16px;text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:600;color:#88632a}
 .hero small,#process small,footer small,em{color:var(--g)}
 small:before{content:'';width:42px;height:1px;background:currentColor}
-h1,h2{font-weight:500;letter-spacing:-.05em;line-height:1.04}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.02}
 h1{font-size:clamp(54px,6vw,104px);margin:26px 0 22px}
-em{font:italic 1.08em/.95 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+em{font:italic 600 1.04em/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
 p{font-size:clamp(16px,1.25vw,20px);line-height:1.52;opacity:.9}
 .lead{font-size:clamp(17px,1.4vw,23px);max-width:620px}
 .promo{display:flex;gap:16px;align-items:center;margin-top:30px;padding:14px 20px;border:1px solid #efd09566;border-radius:18px;background:#efd09512;max-width:560px}
-.promo b{font:italic 40px/1 Georgia,serif;color:var(--g);flex:none}
+.promo b{font:italic 600 46px/1 'Cormorant Garamond',Georgia,serif;color:var(--g);flex:none}
 .promo span{font-size:15px;line-height:1.4;opacity:.92}
 .promo strong{color:var(--g)}
 .jk-pills{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -72,20 +79,23 @@ p{font-size:clamp(16px,1.25vw,20px);line-height:1.52;opacity:.9}
 /* ---------- FORM CARD ---------- */
 .card{background:#faf9f4;color:var(--d);border-radius:24px;padding:28px;box-shadow:0 30px 80px #0006;animation:rise .9s .15s both}
 .card-title{font-size:28px;font-weight:500;letter-spacing:-.03em;margin-bottom:16px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:#e8ebe1;border-radius:14px;padding:4px;gap:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#e8ebe1;border-radius:14px;padding:4px;gap:4px}
 .seg button{border-radius:10px;padding:11px 6px;font-size:14px;font-weight:600;color:#4b625b}
 .seg button.active{background:#fff;color:var(--d);box-shadow:0 2px 8px #0001}
 .hint{font-size:13.5px;margin:10px 0 4px;opacity:.75;line-height:1.4}
+.obj-type{margin:0 0 12px}
+.seg button{line-height:1.2}
 .field{margin-top:14px;position:relative}
 .field label{display:block;font-size:14px;margin-bottom:6px;font-weight:600}
 .auto-tag{font-weight:400;font-size:12px;color:#8a6a2a;background:#efd09544;border-radius:20px;padding:2px 8px;margin-left:6px}
-input[type=text],input[type=tel],input[type=date],textarea{display:block;width:100%;border:1px solid #bccbc5;border-radius:12px;font:16px Arial,sans-serif;padding:13px 14px;color:inherit;background:#fff;-webkit-appearance:none;appearance:none;min-height:50px}
+input[type=text],input[type=tel],input[type=date],textarea{display:block;width:100%;border:1px solid #bccbc5;border-radius:12px;font:16px 'Montserrat',Arial,sans-serif;padding:13px 12px;color:inherit;background:#fff;-webkit-appearance:none;appearance:none;min-height:50px}
 textarea{resize:vertical;min-height:70px}
 input:focus,textarea:focus{outline:none;border-color:var(--d);box-shadow:0 0 0 3px #0b322a1f}
 input.invalid{border-color:#b3261e}
 .err{color:#b3261e;font-size:13px;margin-top:5px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row2.tight{margin-top:14px}
+.row2.contact{grid-template-columns:1fr 1.2fr}
 .row2 .btn{padding:0 12px;min-height:50px;font-size:14px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;line-height:1.45;cursor:pointer}
@@ -248,7 +258,7 @@ dialog .btn{margin-top:20px}
   .card{padding:22px 18px;border-radius:20px;margin:0 -2vw}
   .card-title{font-size:24px}
   .seg button{font-size:13px;padding:10px 4px}
-  .row2{grid-template-columns:1fr;gap:0}
+  .row2,.row2.contact{grid-template-columns:1fr;gap:0}
   .row2.tight{gap:10px}
   .actions{display:grid}
   .btn{padding:0 18px;min-height:54px}

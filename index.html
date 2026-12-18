@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://vm.la-lapart.ru/">
 <link rel="canonical" href="https://vm.la-lapart.ru/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='12' fill='%23082c25'/%3E%3Cpath d='M8 40V22L26 9l18 13v18M14 42V24l12 12 12-12v18' fill='none' stroke='%23efd095' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -72,18 +72,23 @@
         <div class="seg" role="radiogroup" aria-label="Тип заявки">
           <button type="button" class="active" data-mode="hot" role="radio" aria-checked="true">Нужен мастер</button>
           <button type="button" data-mode="cold" role="radio" aria-checked="false">Сохранить скидку 15%</button>
+          <button type="button" data-mode="manage" role="radio" aria-checked="false">Управление объектом</button>
         </div>
         <p class="hint" id="modeHint">Менеджер перезвонит в течение 15 минут и сориентирует по стоимости.</p>
 
         <div class="field">
-          <label for="jkInput">Ваш ЖК или адрес <span id="jkAutoTag" class="auto-tag" hidden>определён по ссылке</span></label>
+          <div class="chips obj-type" id="objType" role="radiogroup" aria-label="Тип объекта" hidden>
+            <label class="chip"><input type="radio" name="objType" value="residential" checked><span>Жилой</span></label>
+            <label class="chip"><input type="radio" name="objType" value="commercial"><span>Коммерческий</span></label>
+          </div>
+          <label for="jkInput"><span id="jkLabel">Ваш ЖК или адрес</span> <span id="jkAutoTag" class="auto-tag" hidden>определён по ссылке</span></label>
           <div class="combo" id="jkCombo">
             <input type="text" id="jkInput" maxlength="150" placeholder="Выберите ЖК или введите адрес" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="jkList" aria-autocomplete="list">
             <div id="jkList" class="combo-list" role="listbox" hidden></div>
           </div>
           <div class="err" id="jkErr" hidden>Укажите ЖК или адрес</div>
         </div>
-        <div class="row2">
+        <div class="row2 contact">
           <div class="field">
             <label for="nameInput">Имя</label>
             <input type="text" id="nameInput" maxlength="100" placeholder="Алексей" autocomplete="given-name">
@@ -135,6 +140,21 @@
           <p class="err" id="hotErr" hidden>Не удалось сохранить. Попробуйте ещё раз.</p>
           <button type="submit" class="btn dark full"><span>Дополнить заявку</span><i class="spinner" hidden></i></button>
           <p class="saved" id="hotSaved" hidden>✓ Детали переданы менеджеру</p>
+        </form>
+        <button type="button" class="link-btn center" data-reset>Отправить ещё одну заявку</button>
+      </div>
+
+      <!-- ШАГ 2В: управление объектом -->
+      <div id="step2Manage" hidden>
+        <div class="ok"><span>✓</span><div><h3>Заявка на управление принята</h3><p id="manageDesc"></p></div></div>
+        <form id="manageForm">
+          <div class="field">
+            <label for="manageComment">Расскажите об объекте</label>
+            <textarea id="manageComment" maxlength="1000" rows="3" placeholder="Например: 2-комнатная, 64 м², сейчас пустует; или офис 120 м² на первом этаже"></textarea>
+          </div>
+          <p class="err" id="manageErr" hidden>Не удалось сохранить. Попробуйте ещё раз.</p>
+          <button type="submit" class="btn dark full"><span>Дополнить заявку</span><i class="spinner" hidden></i></button>
+          <p class="saved" id="manageSaved" hidden>✓ Детали переданы менеджеру</p>
         </form>
         <button type="button" class="link-btn center" data-reset>Отправить ещё одну заявку</button>
       </div>
@@ -330,7 +350,7 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=14"></script>
-<script src="js/app.js?v=14"></script>
+<script src="js/config.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
 </body>
 </html>
