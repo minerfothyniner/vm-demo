@@ -103,4 +103,4 @@ serdtse, headliner, level-prichalny, sydney-city, sydney-prime.
 - [x] реквизиты оператора ПДн в `config.js` → `OPERATOR`
 - [x] ссылки на группы Telegram и MAX в `config.js` → `COMMUNITIES` (WhatsApp скрыт)
 - [x] все 12 коротких ссылок подставляют свой ЖК и чат соседей (проверено 18.12.2026)
-- [ ] тестовая заявка доходит до таблицы и Telegram
+- [x] тестовые заявки (hot и cold) доходят до таблицы и Telegram (проверено 18.12.2026)
