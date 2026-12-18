@@ -14,7 +14,7 @@
  * Если не задано ни то, ни другое — заявки просто пишутся в таблицу.
  */
 
-const CODE_VERSION = '2026-12-17.3'; // видно в ответе GET — так проверяем, что развёрнута свежая версия
+const CODE_VERSION = '2026-12-18.1'; // видно в ответе GET — так проверяем, что развёрнута свежая версия
 
 const CONFIG = {
   SPREADSHEET_ID: '', // пусто, если скрипт создан из таблицы (Расширения -> Apps Script)
@@ -22,7 +22,12 @@ const CONFIG = {
   SHEETS: { LEADS: 'Заявки', CLIENTS: 'Клиенты', COMPLEXES: 'Справочник_ЖК' },
   DEFAULT_PROMO: 'LALAPART',
   LOCK_TIMEOUT_MS: 10000,
-  DEDUP_SECONDS: 60 // повторная отправка с того же номера в течение минуты не создаёт дубль
+  DEDUP_SECONDS: 60, // повторная отправка с того же номера в течение минуты не создаёт дубль
+  // Защита от спама (счётчики в CacheService, таблицу не трогают)
+  MIN_FILL_MS: 3000,         // форму отправили быстрее 3 с после загрузки страницы — это бот
+  MAX_LEADS_PER_HOUR: 30,    // общий потолок новых заявок в час со всего сайта
+  MAX_LEADS_PER_PHONE: 5,    // не больше 5 заявок с одного номера за 6 часов
+  PHONE_WINDOW_SEC: 21600    // 6 часов — максимум, который хранит CacheService
 };
 
 const SOURCE_LABELS = {
@@ -134,6 +139,9 @@ function doPost(e) {
 
 function createLead_(p) {
   if (p.company_hp && String(p.company_hp).trim() !== '') return json_({ ok: true }); // honeypot
+  // слишком быстрое заполнение — бот; отвечаем «успехом», чтобы он не подбирал обход
+  const fillMs = Number(p.form_ms);
+  if (p.form_ms != null && isFinite(fillMs) && fillMs >= 0 && fillMs < CONFIG.MIN_FILL_MS) return json_({ ok: true });
 
   const phone = normalizePhone_(p.phone);
   if (!phone) return json_({ ok: false, error: 'некорректный номер телефона' });
@@ -160,6 +168,9 @@ function createLead_(p) {
     if (!leads || !clients) throw new Error('Листы не созданы — выполните setupSheets()');
 
     const now = new Date();
+    const limitErr = checkLimits_(cache, phone, now);
+    if (limitErr) return json_({ ok: false, error: limitErr });
+
     const createdAt = Utilities.formatDate(now, CONFIG.TIMEZONE, 'dd.MM.yyyy HH:mm:ss');
     findOrCreateClient_(clients, { phone, name, jk, source, createdAt });
     discount = countCompletedOrders_(leads, phone) >= 1 ? '5%' : '15%';
@@ -172,6 +183,7 @@ function createLead_(p) {
       '', '', '', source, promo, discount, 'Новая']]);
     recalcClient_(ss, phone);
     SpreadsheetApp.flush();
+    countLead_(cache, phone, now);
   } finally {
     lock.releaseLock();
   }
@@ -191,6 +203,37 @@ function createLead_(p) {
   const resp = { ok: true, lead_id: leadId, applied_discount: discount, coupon_id: couponId };
   cache.put(dedupKey, JSON.stringify(resp), CONFIG.DEDUP_SECONDS);
   return json_(resp);
+}
+
+// ===================================================================== ANTI-SPAM
+
+function hourKey_(now) { return 'leads_h_' + Utilities.formatDate(now, CONFIG.TIMEZONE, 'yyyyMMddHH'); }
+
+/** Возвращает текст ошибки, если лимит превышен, иначе ''. Вызывается под блокировкой. */
+function checkLimits_(cache, phone, now) {
+  const perPhone = Number(cache.get('leads_ph_' + phone) || 0);
+  if (perPhone >= CONFIG.MAX_LEADS_PER_PHONE) {
+    return 'с этого номера уже отправлено несколько заявок, менеджер скоро свяжется';
+  }
+  const hourly = Number(cache.get(hourKey_(now)) || 0);
+  if (hourly >= CONFIG.MAX_LEADS_PER_HOUR) {
+    // один сигнал менеджеру за час, чтобы не заваливать чат
+    const alertKey = 'alert_' + hourKey_(now);
+    if (!cache.get(alertKey)) {
+      cache.put(alertKey, '1', 3600);
+      notify_('⚠️ <b>Слишком много заявок за час</b>\nСайт временно не принимает новые заявки (лимит ' +
+        CONFIG.MAX_LEADS_PER_HOUR + ' в час). Возможен спам. Клиентам предложено написать в Telegram.', false, 'Лимит заявок превышен');
+    }
+    return 'сейчас много обращений';
+  }
+  return '';
+}
+
+function countLead_(cache, phone, now) {
+  const k = 'leads_ph_' + phone;
+  cache.put(k, String(Number(cache.get(k) || 0) + 1), CONFIG.PHONE_WINDOW_SEC);
+  const h = hourKey_(now);
+  cache.put(h, String(Number(cache.get(h) || 0) + 1), 3600);
 }
 
 // ===================================================================== UPDATE

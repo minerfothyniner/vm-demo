@@ -100,6 +100,7 @@ input.invalid{border-color:#b3261e}
 .net-err{margin-top:16px;background:#fdecea;border:1px solid #f3b8b3;border-radius:12px;padding:12px 14px}
 .net-err p{font-size:14px;color:#6b1d17}
 .net-err-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.net-err .btn{margin-top:10px}
 .spinner{width:18px;height:18px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 .ok{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
 .ok>span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--d);color:var(--g);display:grid;place-items:center;font-size:20px}

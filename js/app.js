@@ -21,6 +21,7 @@
     { name: 'Подписка LALAPART', desc: 'Ежемесячное обслуживание квартиры: регулярные осмотры, ремонт, уборка, управление арендой. Сохраняет состояние и стоимость объекта.', point: [44, 16] }
   ];
 
+  var LOADED_AT = Date.now(); // для защиты от ботов: сколько заполняли форму
   var state = {
     source: 'direct',
     promo: C.PROMO_CODE,
@@ -150,15 +151,28 @@
   }
 
   // ---------------------------------------------------------------- telegram link
-  function tgUrl() {
-    var parts = ['Здравствуйте! Пишу с сайта «Вежливые мастера».', 'Промокод ' + state.promo + ' (−15% на первый заказ).'];
+  // full = заявка целиком (имя, телефон) — для запасной отправки, когда сервер недоступен
+  function tgUrl(full) {
+    var parts = full
+      ? ['Здравствуйте! Не получилось отправить заявку на сайте «Вежливые мастера», отправляю сюда.',
+         state.mode === 'hot' ? 'Нужен мастер, перезвоните мне.' : 'Хочу закрепить скидку 15%, звонить не нужно.']
+      : ['Здравствуйте! Пишу с сайта «Вежливые мастера».'];
+    parts.push('Промокод ' + state.promo + ' (−15% на первый заказ).');
     if (state.source === '3d_toy') parts.push('Нашёл вас по QR-коду на игрушке.');
     var jk = $('#jkInput') ? $('#jkInput').value.trim() : '';
     if (jk) parts.push('Мой ЖК: ' + jk + '.');
     if (state.preService) parts.push('Интересует: ' + state.preService + '.');
+    if (full) {
+      var name = $('#nameInput').value.trim(), phone = $('#phoneInput').value.trim();
+      if (name) parts.push('Имя: ' + name + '.');
+      if (phone) parts.push('Телефон: ' + phone + '.');
+    }
     return 'https://t.me/' + C.MANAGER_TG + '?text=' + encodeURIComponent(parts.join(' '));
   }
-  function updateTgLinks() { $$('[data-tg-link], .c-tg').forEach(function (a) { a.href = tgUrl(); }); }
+  function updateTgLinks() {
+    $$('[data-tg-link], .c-tg').forEach(function (a) { a.href = tgUrl(); });
+    $$('[data-tg-full]').forEach(function (a) { a.href = tgUrl(true); });
+  }
 
   function renderContacts() {
     var items = [
@@ -366,6 +380,7 @@
     api({
       action: 'create_lead',
       company_hp: $('#companyHp').value,
+      form_ms: Date.now() - LOADED_AT,
       lead_type: state.mode,
       name: client.name,
       phone: client.phone,
@@ -383,8 +398,9 @@
     }).catch(function (err) {
       var box = $('#netErr');
       $('p', box).textContent = err && err.server
-        ? 'Не получилось отправить заявку: ' + err.message + '. Попробуйте ещё раз или напишите менеджеру напрямую.'
-        : 'Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз или напишите менеджеру напрямую.';
+        ? 'Не получилось отправить заявку: ' + err.message + '. Отправьте её менеджеру в Telegram — данные уже подставлены.'
+        : 'Не получилось отправить заявку. Отправьте её менеджеру в Telegram — данные уже подставлены, или попробуйте ещё раз.';
+      updateTgLinks();
       show(box, true);
     }).then(function () { state.sending = false; busy(btn, false); });
   }
@@ -493,6 +509,7 @@
   // ---------------------------------------------------------------- events
   function bind() {
     $('#step1').addEventListener('submit', submitStep1);
+    $('#step1').addEventListener('input', function () { if (!$('#netErr').hidden) updateTgLinks(); });
     $$('.seg button').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
 
     $('#taskChips').addEventListener('click', function (e) {
